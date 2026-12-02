@@ -1,0 +1,3565 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>🏠 Real Estate Portal</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+/* Updated color scheme to professional dark blue and teal */
+:root{
+  --nav-bg:#1e293b;
+  --nav-dropdown:#0f172a;
+  --primary:#2563eb;
+  --primary-dark:#1e40af;
+  --accent-teal:#06b6d4;
+  --muted-bg:#0f172a;
+  --card-bg:#1e293b;
+  --border:#334155;
+  --text-primary:#f1f5f9;
+  --text-secondary:#cbd5e1;
+}
+
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Poppins",system-ui;color: var(--text-primary);overflow-x:hidden;background:var(--muted-bg);}
+
+/* Header */
+header{
+  background:var(--nav-bg);color: var(--text-primary);padding:16px 20px;position:sticky;top:0;z-index:1200;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom: 1px solid var(--border);
+}
+.brand{font-weight:700;font-size:1.2rem;display:flex;gap:8px;align-items:center;color: var(--primary);}
+nav{display:flex;align-items:center;gap:18px;position:relative;}
+a.nav-link{color: var(--text-primary);text-decoration:none;font-weight:600;padding:6px 10px;border-radius:6px;font-size:0.95rem;transition: color 0.2s;}
+a.nav-link:hover{color: var(--accent-teal);}
+.dropdown{position:relative;}
+.dropdown-btn{cursor:pointer;color: var(--text-primary);background:transparent;border:none;font-weight:600;padding:6px 10px;border-radius:6px;font-size:0.95rem;font-family:inherit;transition: color 0.2s;}
+.dropdown-btn:hover{color: var(--accent-teal);}
+.dropdown-menu{
+  position:absolute;right:0;top:calc(100% + 8px);display:none;background:var(--nav-dropdown);
+  min-width:200px;border-radius:8px;box-shadow:0 8px 20px rgba(2,6,23,0.35);z-index:1300;overflow:hidden;
+  border: 1px solid var(--border);
+}
+.dropdown-menu a{display:block;padding:10px 14px;color: var(--text-primary);text-decoration:none;font-weight:600;transition: background 0.2s;}
+.dropdown-menu a:hover{background:var(--primary)/20;color: var(--accent-teal);}
+
+/* Added section header with info badge styling */
+.section-header {
+    background: rgba(37, 99, 235, 0.08);
+    border-left: 4px solid var(--primary);
+    padding: 16px;
+    margin-bottom: 24px;
+    border-radius: 6px;
+}
+
+.section-header h2 {
+    margin: 0 0 8px 0;
+    font-size: 1.6rem;
+    color: var(--primary);
+}
+
+.section-header p {
+    margin: 0 0 8px 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.info-badge {
+    display: inline-block;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid var(--accent-teal);
+    color: var(--accent-teal);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Added dashboard information badges styling */
+.dashboard-info {
+    background: rgba(37, 99, 235, 0.08);
+    border-left: 4px solid var(--primary);
+    padding: 16px;
+    margin-bottom: 24px;
+    border-radius: 6px;
+}
+
+.dashboard-info h3 {
+    margin: 0 0 8px 0;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.dashboard-info p {
+    margin: 0 0 8px 0;
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+.info-badge {
+    display: inline-block;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid var(--accent-teal);
+    color: var(--accent-teal);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+/* Added black text color for all input fields and textareas */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+    color: #000000 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #666666 !important;
+}
+
+
+/* ===================== PAGE SWITCHING ===================== */
+main {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 64px);
+  overflow: hidden;
+}
+
+section.panel {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  animation: fadeIn 0.3s ease both;
+}
+
+section.panel.active {
+  display: block;
+  z-index: 10;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ===================== BACKGROUNDS ===================== */
+
+/* Home - Updated background with gradient overlay */
+#home {
+  background: url("back.png") no-repeat center/cover;
+  position:relative;
+  /* Modified for scrolling content */
+  display: block;
+  padding-bottom: 60px;
+}
+/* Enhanced hero container and home page background */
+#home {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  position: relative;
+  display: block;
+  padding-bottom: 60px;
+  min-height: 100vh;
+}
+
+.hero-container {
+  background:linear-gradient(180deg,rgba(0,0,0,0.45),rgba(0,0,0,0.55));
+  display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;
+  min-height: 70vh; /* Give hero space */
+  padding: 24px;
+}
+/* Enhanced hero container and home page background */
+.hero-container {
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.15), rgba(6, 182, 212, 0.1));
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  min-height: 70vh;
+  padding: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.hero{position:relative;z-index:1;max-width:900px;}
+.hero .quote{font-style:italic;font-size:1.25rem;margin-bottom:12px;color:#f8fafc;}
+.hero h1{font-size:2.8rem;margin:0 0 8px;color:#fff;line-height:1.02;font-weight: 800;}
+/* Enhanced hero container and home page background */
+.hero h1 {
+  font-size: 2.8rem;
+  margin: 0 0 8px;
+  color: #fff;
+  line-height: 1.02;
+  font-weight: 800;
+  background: linear-gradient(135deg, #60a5fa, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p.lead{font-size:1.1rem;color:#e6eefb;margin-top:8px;max-width: 600px;margin-left: auto;margin-right: auto;}
+
+/* 🌤 Prediction & CMA shared background */
+#predict, #cma, #locationPanel {
+  background: url("cma.jpg") no-repeat center center/cover;
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+}
+/* Improved dashboard panel backgrounds for consistency */
+#predict, #cma, #locationPanel {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95)), url("cma.jpg") no-repeat center center/cover;
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+/* 👤 Owner Dashboard Panels */
+#propertyListing, #incomingQueries, #profileMgmt, #analytics {
+  background: url('small.jpg') no-repeat center center/cover;
+  background-attachment: fixed;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  min-height: 100vh;
+}
+/* Improved dashboard panel backgrounds for consistency */
+#propertyListing, #incomingQueries, #profileMgmt, #analytics {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95)), url('small.jpg') no-repeat center center/cover;
+  background-attachment: fixed;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  min-height: 100vh;
+}
+
+/* ===================== COMPONENTS ===================== */
+.card{
+  background:rgba(255,255,255,0.9);
+  color:#0f172a;
+  padding:24px;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.25);
+  max-width:900px;width:100%;
+}
+.form-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom: 12px;}
+.form-row .col{flex:1 1 180px;min-width:160px;}
+.form-row .col-full{flex:1 1 100%;}
+label{display:block;font-weight:600;margin-bottom:6px;font-size:0.9rem;color:#0f172a;}
+input,textarea,select{
+  width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef4;font-size:0.95rem;
+  font-family: inherit;
+  color: #000000;
+}
+textarea{min-height: 80px;}
+button.btn{
+  background:var(--primary);color:#fff;border:none;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;
+  font-size: 0.95rem; font-family: inherit;
+  transition: background 0.2s;
+}
+button.btn:hover{
+  background: var(--primary-dark);
+}
+button.btn.secondary{background:#10b981;}
+button.btn.secondary:hover{background: #059669;}
+table{width:100%;border-collapse:collapse;margin-top:12px;background: #fff;}
+th,td{padding:10px;border:1px solid #eef2f7;text-align:left;font-size:0.95rem;}
+th{background:var(--primary);color:#fff;}
+td button { padding: 6px 10px; font-size: 0.9rem; }
+
+/* ===================== LOGIN / REGISTER ===================== */
+#authWrapper{perspective:1200px;width:100%;height:100vh;position:relative;overflow:hidden;}
+#flipCard{width:100%;height:100%;position:absolute;transform-style:preserve-3d;transition:transform 1s ease-in-out;}
+#authContainer,#portalContainer{position:absolute;width:100%;height:100%;backface-visibility:hidden;}
+#authContainer{
+  background:url("login.jpg") no-repeat center center/cover;
+  display:flex;justify-content:center;align-items:center;
+}
+#portalContainer{background:var(--muted-bg);transform:rotateX(180deg);}
+.auth-box{
+  background:rgba(255,255,255,0.85);
+  padding:28px;border-radius:10px;box-shadow:0 6px 18px rgba(13,27,46,0.25);
+  max-width:420px;width:100%;text-align:center;
+}
+.auth-box h2{margin-bottom:14px;color:#1e293b;}
+.auth-box a{color:var(--primary);cursor:pointer;font-weight:600;}
+
+/* START: ===== FIX FOR LOGIN PLACEHOLDER SIZE ===== */
+.auth-box input[type="email"],
+.auth-box input[type="password"],
+.auth-box input[type="text"] {
+    padding: 16px 12px; /* Increase vertical padding */
+    font-size: 1rem;
+}
+/* END: ===== FIX FOR LOGIN PLACEHOLDER SIZE ===== */
+
+
+/* ===================== NEW: Popular Properties (Home) ===================== */
+.popular-properties {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.popular-properties h2 {
+  color: #fff;
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 24px;
+}
+.properties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.property-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+.property-card:hover { transform: translateY(-5px); }
+.property-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.property-card .card-content {
+  padding: 16px;
+}
+.property-card h4 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  color: #1e293b;
+}
+.property-card .price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.property-card .details {
+  font-size: 0.9rem;
+  color: #475569;
+  margin-bottom: 16px;
+}
+
+/* ===================== NEW: Analytics Dashboard ===================== */
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+.kpi-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  text-align: center;
+}
+.kpi-card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: #475569;
+  text-transform: uppercase;
+}
+.kpi-card .kpi-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.chart-container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  min-height: 300px;
+}
+/* Simulated Bar Chart */
+.bar-chart-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.bar-label {
+  flex: 0 0 150px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding-right: 10px;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bar-wrap {
+  flex: 1;
+  background: #eef2f7;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bar {
+  background: var(--primary);
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+  min-width: 20px;
+}
+
+/* === Fix expanding chart containers === */
+.chart-container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  height: 300px;            /* fixed height */
+  overflow: hidden;          /* prevent internal overflow */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  height: 230px !important;  /* fix chart height */
+  display: block;
+}
+
+
+/* Add new styles */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.status-badge.pending { background: #fef3c7; color: #92400e; }
+.status-badge.accepted { background: #dcfce7; color: #166534; }
+.status-badge.rejected { background: #fee2e2; color: #991b1b; }
+
+.image-preview {
+    border: 2px dashed #e2e8f0;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Add these styles in the existing <style> section */
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.block {
+  background: linear-gradient(180deg,#fff,#fbfdff);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  box-shadow: 0 8px 20px rgba(14,22,40,0.06);
+  transition: transform .18s ease,box-shadow .18s ease;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid rgba(11,17,32,0.04);
+}
+
+.block:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(12,18,31,0.12);
+}
+
+.icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: linear-gradient(135deg,var(--primary),#4c1d95);
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(124,58,237,0.18);
+}
+
+.block-content {
+  flex: 1;
+}
+
+.block-title {
+  font-weight: 700;
+  margin: 0 0 6px 0;
+}
+
+.block-desc {
+  margin: 0;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: 8px;
+}
+
+@media(max-width:800px) {
+  .blocks {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Add these styles to your existing CSS */
+#faq, #news, #articles {
+    background: url('res.jpg') no-repeat center center/cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+/* Improved dashboard panel backgrounds for consistency */
+#faq, #news, #articles {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95)), url('res.jpg') no-repeat center center/cover;
+  background-attachment: fixed;
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Update the card styles for these sections */
+#faq .card, 
+#news .card, 
+#articles .card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Update blocks layout */
+.blocks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Update block styling */
+.block {
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.block:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Update headings for better visibility */
+#faq h2, 
+#news h2, 
+#articles h2 {
+    color: #1e293b;
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 1.8rem;
+}
+
+/* Media queries for responsive layout */
+@media (max-width: 768px) {
+    #faq, #news, #articles {
+        padding: 20px 12px;
+    }
+    
+    .blocks {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Update the background styles in your CSS section */
+#predict, #cma, #locationPanel {
+    background: url("cma.jpg") no-repeat center center/cover;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+/* Improved dashboard panel backgrounds for consistency */
+#predict, #cma, #locationPanel {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95)), url("cma.jpg") no-repeat center center/cover;
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+/* Add to your existing styles */
+#locationPanel .card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#locationPanel #map {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Enhanced contact section styling */
+.contact-section {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(6, 182, 212, 0.1));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 48px 24px;
+  margin: 48px 0;
+}
+
+.contact-section h2 {
+  color: var(--primary);
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+
+.contact-section p {
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 32px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contact-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-radius: 8px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent-teal);
+}
+
+.contact-card .icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.contact-card h3 {
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.contact-card p {
+  color: var(--text-secondary);
+  margin: 4px 0;
+  font-size: 0.95rem;
+}
+
+.contact-card .subtext {
+  color: #64748b;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+
+
+/* ===== DARK THEME APPLICATION - ALL INPUT FIELDS WHITE TEXT ===== */
+/* Main input fields - white text */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+  color: #ffffff !important;
+  background-color: #1a2332 !important;
+  border: 1px solid #334155 !important;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="password"]::placeholder,
+input[type="number"]::placeholder,
+textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Exclude auth-box inputs from white text - keep them original */
+#authContainer input[type="text"],
+#authContainer input[type="email"],
+#authContainer input[type="password"] {
+  color: #000000 !important;
+  background-color: #ffffff !important;
+}
+
+#authContainer input[type="text"]::placeholder,
+#authContainer input[type="email"]::placeholder,
+#authContainer input[type="password"]::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Main content area - dark theme */
+main {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+.panel {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+/* Calculator inputs and dark theme elements */
+.input-with-icon-dark input,
+.input-with-icon input {
+  color: #ffffff !important;
+  background-color: #1a2332 !important;
+}
+
+/* Form rows and sections */
+.form-row input,
+.form-row select,
+.form-row textarea {
+  color: #ffffff !important;
+  background-color: #1a2332 !important;
+}
+
+/* Cards and containers */
+.card {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+
+.section-header {
+  background: rgba(37, 99, 235, 0.08);
+  border-left: 4px solid #2563eb;
+}
+
+.section-header h2 {
+  color: #2563eb;
+}
+
+.section-header p {
+  color: #cbd5e1;
+}
+
+/* Table styling for dark theme */
+table {
+  color: #f1f5f9;
+}
+
+table th {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+table td {
+  border-color: #334155;
+}
+
+table tr:hover {
+  background-color: rgba(37, 99, 235, 0.1);
+}
+
+/* List items in dark theme */
+li {
+  color: #f1f5f9;
+}
+
+/* Property cards and similar elements */
+.property-card {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155;
+}
+
+/* Text areas in forms */
+textarea {
+  color: #ffffff !important;
+}
+
+/* Ensure buttons remain visible on dark background */
+.btn {
+  color: #fff;
+}
+
+/* Panel specific styling */
+#propertyListing input,
+#propertyListing textarea,
+#propertyListing select {
+  color: #ffffff !important;
+  background-color: #1a2332 !important;
+}
+
+#incomingQueries input,
+#incomingQueries select {
+  color: #ffffff !important;
+  background-color: #1a2332 !important;
+}
+
+#profileMgmt input,
+#profileMgmt textarea {
+  color: #ffffff !important;
+  background-color: #1a2332 !important;
+}
+
+/* Alert and message boxes */
+.alert-success, .alert-error, .alert-warning {
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+/* Modal and dialog boxes */
+.modal {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+.modal-header {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+.modal-body input,
+.modal-body textarea,
+.modal-body select {
+  color: #ffffff !important;
+  background-color: #1a2332 !important;
+}
+
+/* Preserve auth-box styling - DO NOT APPLY DARK THEME */
+.auth-box {
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
+
+.auth-box h2 {
+  color: #1e293b !important;
+}
+
+.auth-box p {
+  color: #4b5563 !important;
+}
+
+.auth-box a {
+  color: #2563eb;
+}
+
+.auth-box input[type="email"],
+.auth-box input[type="password"],
+.auth-box input[type="text"] {
+  color: #000000 !important;
+  background-color: #f9fafb !important;
+  border: 1px solid #d1d5db !important;
+}
+
+.auth-box input::placeholder {
+  color: #9ca3af !important;
+}
+
+.auth-box .btn {
+  background: #2563eb;
+  color: white;
+}
+
+.auth-box .btn.secondary {
+  background: #6b7280;
+  color: white;
+}
+
+/* ===== END DARK THEME ===== */
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<div id="authWrapper">
+<div id="flipCard">
+<div class="front" id="authContainer">
+<div class="auth-box">
+<h2 id="authTitle">Login</h2>
+<form id="loginForm">
+<input id="loginEmail" placeholder="Email" required="" type="email"/><br/><br/>
+<input id="loginPassword" placeholder="Password" required="" type="password"/><br/><br/>
+<button class="btn" onclick="loginUser(event)" type="button">Login</button><br/><br/>
+<p style="color: black;">Don't have an account? <a onclick="toggleAuth('register')">Register</a></p>
+</form>
+<form id="registerForm" style="display:none;">
+<input id="regName" placeholder="Full Name" required="" type="text"/><br/><br/>
+<input id="regEmail" placeholder="Email" required="" type="email"/><br/><br/>
+<input id="regPassword" placeholder="Password" required="" type="password"/><br/><br/>
+<button class="btn secondary" onclick="registerUser(event)" type="button">Register</button><br/><br/>
+<p>Already have an account? <a onclick="toggleAuth('login')">Login</a></p>
+</form>
+</div>
+</div>
+<div class="back" id="portalContainer">
+<header>
+<div class="brand">🏠 <span>Real Estate Portal</span></div>
+<nav>
+<a class="nav-link" href="#" onclick="showPanel('home')">Home</a><a class="nav-link" href="#" onclick="toggleCalculatorSidebar()">🧮 Calculator</a>
+
+<div class="dropdown" onclick="toggleDropdown(event)">
+<button class="dropdown-btn" type="button">👤 User ▾</button>
+<div class="dropdown-menu">
+<a href="#" onclick="event.stopPropagation(); showPanel('predict'); hideDropdown();">💰 Price Prediction</a>
+<a href="#" onclick="event.stopPropagation(); showPanel('cma'); hideDropdown();">📊 CMA</a>
+<a href="#" onclick="event.stopPropagation(); showPanel('locationPanel'); hideDropdown();">📍 Location</a>
+<a href="#" onclick="event.stopPropagation(); showPanel('popularPropertiesPanel'); hideDropdown();">⭐ Popular Properties</a>
+<a href="#" onclick="logoutUser(); hideDropdown();">🚪 Logout</a>
+</div>
+</div>
+<div class="dropdown" onclick="toggleDropdown(event)">
+<button class="dropdown-btn" type="button">🧱 Owner ▾</button>
+<div class="dropdown-menu">
+<a href="#" onclick="event.stopPropagation(); showPanel('propertyListing'); hideDropdown();">Property Listing</a>
+<a href="#" onclick="event.stopPropagation(); showPanel('incomingQueries'); hideDropdown();">Incoming Queries</a>
+<a href="#" onclick="event.stopPropagation(); showPanel('profileMgmt'); hideDropdown();">Profile Management</a>
+<a href="#" onclick="event.stopPropagation(); showPanel('analytics'); hideDropdown();">Analytics</a>
+</div>
+</div>
+<div class="dropdown" onclick="toggleDropdown(event)">
+<button class="dropdown-btn" type="button">📚 Resources ▾</button>
+<div class="dropdown-menu">
+<a href="#" onclick="event.stopPropagation(); showPanel('articles'); hideDropdown();">Articles</a>
+<a href="#" onclick="event.stopPropagation(); showPanel('news'); hideDropdown();">News</a>
+<a href="#" onclick="event.stopPropagation(); showPanel('faq'); hideDropdown();">FAQ</a>
+</div>
+</div>
+</nav>
+</header>
+<main>
+<section class="panel active" id="home">
+<div class="hero-container">
+<div class="hero">
+<p class="quote">"Every deal ultimately comes down to one question: What's it worth?"</p>
+<h1>Welcome to Smart Property Valuation</h1>
+<p class="lead">Predict property prices and compare similar properties using real dataset insights.</p>
+</div>
+</div>
+<!-- Popular Properties moved to User dropdown menu -->
+<!-- Added comprehensive contact section at bottom of home -->
+<div class="contact-section">
+  <h2>Get in Touch</h2>
+  <p>Have questions about property valuations or need assistance? We're here to help you find the perfect property or connect with the right agents.</p>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="icon">📧</div>
+      <h3>Email Support</h3>
+      <p>support@realestate.com</p>
+      <div class="subtext">Response within 24 hours</div>
+    </div>
+    <div class="contact-card">
+      <div class="icon">📞</div>
+      <h3>Phone Support</h3>
+      <p>+91 (123) 456-7890</p>
+      <div class="subtext">Monday to Friday, 9AM-6PM IST</div>
+    </div>
+    <div class="contact-card">
+      <div class="icon">💬</div>
+      <h3>Live Chat</h3>
+      <p>Available on our portal</p>
+      <div class="subtext">Instant support for your queries</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Added dashboard information panel for Price Prediction -->
+<section class="panel" id="predict">
+<div class="card">
+<div class="dashboard-info">
+  <h3>💰 Property Price Prediction</h3>
+  <p style="color: #fff;">Upload your property dataset and predict accurate market prices using AI-powered analysis. Get instant valuation based on location, area, BHK, and amenities. Our algorithm analyzes comparable properties to provide reliable price estimates.</p>
+  <span class="info-badge">💡 Data-driven predictions for informed decisions</span>
+</div>
+<div>
+<label style="color: #fff">Upload Dataset (.xlsx)</label>
+<input accept=".xlsx" id="fileInput" type="file">
+</input></div>
+<div class="form-row">
+<div class="col"><label style="color: #fff">Location</label><input id="locationInput" placeholder="Enter location" type="text"/></div>
+<div class="col"><label style="color: #fff">Area (sqft)</label><input id="areaInput" placeholder="e.g. 1200" type="number"/></div>
+<div class="col"><label style="color: #fff">BHK</label><input id="bhkInput" placeholder="e.g. 2" type="number"/></div>
+</div>
+<div class="form-row">
+<div class="col"><label style="color: #fff">Bathrooms</label><input id="bathrooms" placeholder="e.g. 2" type="number"/></div>
+<div class="col"><label style="color: #fff">Amenities</label><input id="amenities" placeholder="comma-separated" type="text"/></div>
+<div class="col" style="align-self:end;"><button class="btn" onclick="predictPrice()">Predict Price</button></div>
+</div>
+<div id="predictionResult"></div>
+</div>
+</section>
+
+<!-- Added dashboard information panel for CMA -->
+<section class="panel" id="cma">
+<div class="card">
+<div class="dashboard-info">
+  <h3>📊 Comparative Market Analysis</h3>
+  <p style="color: #fff;">Compare your property with similar listings in the same area. View detailed market analysis showing price ranges, property features, and agent information. Send targeted inquiries to property owners based on your preferences and budget.</p>
+  <span class="info-badge">💡 Find comparable properties instantly</span>
+</div>
+<div id="cmaResults" style="overflow-x: auto;">Upload dataset and run prediction first.</div>
+<div id="logSection" style="margin-top: 20px;"><h3>📝 My Inquiry Log</h3><ul id="contactLog"></ul></div>
+</div>
+</section>
+
+<!-- Added dashboard information panel for Location Finder -->
+<section class="panel" id="locationPanel">
+<div class="card" style="max-width:900px; margin:auto;">
+<div class="dashboard-info">
+  <h3>📍 Location Finder</h3>
+  <p style="color: #fff;">Discover exact locations using latitude and longitude coordinates. View detailed address information and visualize properties on an interactive map. Perfect for understanding neighborhood layouts and property accessibility.</p>
+  <span class="info-badge">💡 Interactive mapping for location insights</span>
+</div>
+
+<label style="color: #fff">Latitude:</label>
+<input type="text" id="lat" placeholder="Enter latitude">
+
+<label style="color: #fff">Longitude:</label>
+<input type="text" id="lon" placeholder="Enter longitude">
+
+<button class="btn" onclick="getLocation()">Get Location</button>
+
+<div id="result" style="margin-top:20px; font-weight:bold; color:#2563eb;"></div>
+
+<div id="map" style="
+        height:350px;
+        width:100%;
+        margin-top:15px;
+        border-radius:10px;
+        border:1px solid #ccc;
+    "></div>
+</div>
+</section>
+
+<!-- Added dashboard information panel for Property Listing -->
+<section class="panel" id="propertyListing">
+<div class="card">
+<div class="dashboard-info">
+  <h3>🏠 Property Listing Management</h3>
+  <p style="color: #fff;">List your properties and manage them from one centralized dashboard. Add detailed descriptions, upload photos, and set competitive prices. Track inquiries and connect with potential buyers or renters directly.</p>
+  <span class="info-badge">💡 Professional property showcase to attract buyers</span>
+</div>
+<h2>Add New Property</h2>
+<form onsubmit="addProperty(event)">
+<div class="form-row">
+<div class="col-full"><label style="color: #fff">Property Title</label><input id="propTitle" placeholder="e.g. 3 BHK Flat in Anna Nagar" type="text"/></div>
+</div>
+<div class="form-row">
+<div class="col-full"><label style="color: #fff">Description</label><textarea id="propDescription" placeholder="Describe your property..."></textarea></div>
+</div>
+<div class="form-row">
+<div class="col"><label style="color: #fff">Price</label><input id="propPrice" placeholder="e.g. 8500000" type="number"/></div>
+<div class="col"><label style="color: #fff">Location</label><input id="propLocation" placeholder="e.g. Anna Nagar" type="text"/></div>
+<div class="col"><label style="color: #fff">BHK</label><input id="propBHK" placeholder="e.g. 3" type="number"/></div>
+</div>
+<div class="form-row">
+<div class="col"><label style="color: #fff">Area (sqft)</label><input id="propSqft" placeholder="e.g. 1400" type="number"/></div>
+<div class="col"><label style="color: #fff">Bathrooms</label><input id="propBathrooms" placeholder="e.g. 2" type="number"/></div>
+<div class="col"><label style="color: #fff">Furnishing Status</label>
+<select id="propFurnishing">
+<option value="Unfurnished">Unfurnished</option>
+<option value="Semi-Furnished">Semi-Furnished</option>
+<option value="Furnished">Furnished</option>
+</select>
+</div>
+</div>
+<div class="form-row">
+<div class="col"><label style="color: #fff">Amenities</label><input id="propAmenities" placeholder="e.g. Gym, Pool, Security" type="text"/></div>
+<div class="col">
+<label style="color: #fff">Property Image</label>
+<input accept="image/*" id="propImageUpload" onchange="handleImageUpload(this, 'propImage')" type="file">
+<input id="propImage" type="hidden">
+<img id="propImagePreview" style="max-width:200px;margin-top:8px;display:none"/>
+</div>
+</div>
+<div class="form-row" style="margin-top: 16px;">
+<div class="col" style="align-self:end;"><button class="btn" onclick="addProperty()" type="button">Add Property</button></div>
+</div>
+</form>
+</div>
+<div class="card">
+<h2>My Listings</h2>
+<div id="ownerPropertiesContainer" style="overflow-x: auto;">
+<p>You have not listed any properties yet.</p>
+</div>
+</section>
+
+<!-- Added dashboard information panel for Incoming Queries -->
+<section class="panel" id="incomingQueries">
+<div class="card">
+<div class="dashboard-info">
+  <h3>📬 Incoming Queries</h3>
+  <p style="color: #fff;">View all inquiries from potential buyers or renters interested in your properties. Respond to queries promptly, accept or reject offers, and maintain a professional communication channel with interested parties.</p>
+  <span class="info-badge">💡 Manage buyer interest and close deals faster</span>
+</div>
+<h2>Incoming Queries</h2>
+<div id="queriesContainer" style="overflow-x: auto;">
+<p>No incoming inquiries yet.</p>
+</div>
+</div>
+</section>
+
+<!-- Added dashboard information panel for Profile Management -->
+<section class="panel" id="profileMgmt">
+<div class="card">
+<div class="dashboard-info">
+  <h3>👤 Profile Management</h3>
+  <p style="color: #fff;">Build your professional profile as a property owner or agent. Add your professional details, contact information, and profile photo. A complete profile increases trust and attracts more serious inquiries from buyers and renters.</p>
+  <span class="info-badge">💡 Professional profiles build buyer confidence</span>
+</div>
+<h2>Profile Management</h2>
+<form onsubmit="updateProfile(event)">
+<div class="form-row">
+<div class="col"><label style="color: #fff">Full Name</label><input id="profileName" type="text"/></div>
+<div class="col"><label style="color: #fff">Email</label><input disabled="" id="profileEmail" type="email"/></div>
+</div>
+<div class="form-row">
+<div class="col"><label style="color: #fff">Phone Number</label><input id="profilePhone" type="text"/></div>
+<div class="col"><label style="color: #fff">Profile Picture URL</label><input id="profilePic" type="text"/></div>
+</div>
+<div class="form-row">
+<div class="col"><label style="color: #fff">Profile Photo</label>
+<input accept="image/*" id="profilePhotoUpload" onchange="handleImageUpload(this, 'profilePhoto')" type="file">
+<input id="profilePhoto" type="hidden">
+<img id="profilePhotoPreview" style="width:150px;height:150px;border-radius:50%;object-fit:cover;margin-top:8px;display:none"/>
+</div>
+</div>
+<div class="form-row">
+<div class="col-full"><label style="color: #fff">Professional Details</label><textarea id="profileBio" placeholder="e.g. Licensed real estate agent with 10 years of experience..."></textarea></div>
+</div>
+<div class="form-row" style="margin-top: 16px;">
+<div class="col"><button class="btn" onclick="alert('Profile Saved (Demo)')" type="button">Save Profile</button></div>
+</div>
+</form>
+</div>
+</section>
+
+<!-- Added dashboard information panel for Analytics -->
+</section>
+<section class="panel" id="analytics">
+<div class="card">
+<h2>Analytics Dashboard</h2>
+<div class="analytics-grid">
+<div class="kpi-card">
+<h3>Total Listings</h3>
+<div class="kpi-value" id="kpiListings">0</div>
+</div>
+<div class="kpi-card">
+<h3>Total Inquiries</h3>
+<div class="kpi-value" id="kpiInquiries">0</div>
+</div>
+<div class="kpi-card">
+<h3>Avg. Property Price</h3>
+<div class="kpi-value">₹0</div>
+</div>
+<div class="chart-container">
+<h3>Inquiries Timeline</h3>
+<canvas id="inquiriesChart"></canvas>
+</div>
+<div class="chart-container">
+<h3>Property Price Distribution</h3>
+<canvas id="priceDistChart"></canvas>
+</div>
+<div class="chart-container">
+<h3>Property Distribution by Type</h3>
+<canvas id="propertyTypeChart"></canvas>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Added dashboard information panel for Articles -->
+<section class="panel" id="articles">
+<div class="card">
+<div class="dashboard-info">
+  <h3>📚 Articles & Resources</h3>
+  <p style="color: #fff;">Stay informed with expert articles on real estate trends, sustainable building practices, and modern architecture. Learn about the latest construction techniques and design innovations to make informed decisions about your properties.</p>
+  <span class="info-badge">💡 Industry insights and best practices</span>
+</div>
+<h2>Articles — Buildings &amp; Architecture</h2>
+<div class="blocks">
+<a class="block" href="https://www.constructionworld.in/" target="_blank">
+<div class="icon">🏗️</div>
+<div class="block-content">
+<p class="block-title">Modern Building Designs</p>
+<p class="block-desc">Explore sustainable and modern construction trends across India.</p>
+<div class="meta">Construction World</div>
+</div>
+</a>
+<a class="block" href="https://www.architecturaldigest.in/" target="_blank">
+<div class="icon">🏢</div>
+<div class="block-content">
+<p class="block-title">Iconic Architecture in India</p>
+<p class="block-desc">Discover stunning architecture and design inspirations from top Indian cities.</p>
+<div class="meta">Architectural Digest</div>
+</div>
+</a>
+<a class="block" href="https://www.habitatmag.com/" target="_blank">
+<div class="icon">🌱</div>
+<div class="block-content">
+<p class="block-title">Green Buildings &amp; Smart Homes</p>
+<p class="block-desc">Learn how sustainability and IoT are transforming modern Indian housing.</p>
+<div class="meta">Habitat Magazine</div>
+</div>
+</a>
+<a class="block" href="https://www.builderonline.com/" target="_blank">
+<div class="icon">🔧</div>
+<div class="block-content">
+<p class="block-title">Construction Techniques</p>
+<p class="block-desc">Latest innovations in building materials, automation, and design.</p>
+<div class="meta">Builder Online</div>
+</div>
+</a>
+</div>
+</div>
+</section>
+
+<!-- Added dashboard information panel for News -->
+<section class="panel" id="news">
+<div class="card">
+<div class="dashboard-info">
+  <h3>📰 Real Estate News</h3>
+  <p style="color: #fff;">Stay updated with the latest real estate news, new property launches, and market trends. Know about upcoming ventures, township projects, and investment opportunities in major Indian cities. Make timely decisions based on current market conditions.</p>
+  <span class="info-badge">💡 Latest updates on real estate ventures</span>
+</div>
+<h2>News — Real Estate &amp; Ventures</h2>
+<div class="blocks">
+<a class="block" href="https://www.magicbricks.com/property-news" target="_blank">
+<div class="icon">📰</div>
+<div class="block-content">
+<p class="block-title">Latest Property Updates</p>
+<p class="block-desc">Stay informed on new property launches and housing trends across India.</p>
+<div class="meta">MagicBricks News</div>
+</div>
+</a>
+<a class="block" href="https://www.99acres.com/articles" target="_blank">
+<div class="icon">🏘️</div>
+<div class="block-content">
+<p class="block-title">Upcoming Ventures</p>
+<p class="block-desc">Track new township and apartment projects launching in major cities.</p>
+<div class="meta">99acres Articles</div>
+</div>
+</a>
+</div>
+</div>
+</section>
+
+<!-- Added dashboard information panel for FAQ -->
+<section class="panel" id="faq">
+<div class="card">
+<div class="dashboard-info">
+  <h3>❓ FAQ & Expert Guidance</h3>
+  <p style="color: #fff;">Ask questions about property investment, choosing the right location, pricing strategies, and market timing. Our AI-powered FAQ system provides expert answers on real estate topics to guide your investment decisions and help you navigate the market confidently.</p>
+  <span class="info-badge">💡 Expert answers to common real estate questions</span>
+</div>
+<h2>FAQ — Real Estate Questions</h2>
+<div style="margin-top:8px;color:#fff">
+      Ask questions about areas, cost, ventures, and investment timing.
+    </div>
+<div style="margin-top:12px;display:flex;gap:8px">
+<input id="faqInput" placeholder="e.g. Which area is good to buy in Hyderabad?" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef4" type="text">
+<button onclick="answerFAQ()" style="padding:10px 14px;border-radius:8px;border:0;background:var(--accent);color:#000000;font-weight:700;cursor:pointer">
+        Ask
+      </button>
+</input></div>
+<div class="meta" id="faqOutput" style="margin-top:12px;background:#f1f6ff;padding:12px;border-radius:8px"></div>
+</div>
+</section>
+<!-- Popular Properties Panel -->
+<section class="panel" id="popularPropertiesPanel">
+<div class="card">
+<div class="dashboard-info">
+<h3>Popular Properties</h3>
+<p style="color: fff;">Browse the most popular properties from our database. View details and send inquiries to property owners.</p>
+<span class="info-badge">Featured listings for your consideration</span>
+</div>
+</div>
+<div style="padding: 24px; max-width: 1200px; margin: 0 auto;">
+<div class="properties-grid" id="popularPropertiesContainer">
+<!-- Properties will load here -->
+</div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+function flipToPortal(){document.getElementById('flipCard').style.transform='rotateX(180deg)';}
+function flipToLogin(){document.getElementById('flipCard').style.transform='rotateX(0deg)';}
+
+/* ✅ Page Switching */
+function showPanel(id){
+  document.querySelectorAll('section.panel').forEach(p=>p.classList.remove('active'));
+  const target=document.getElementById(id);
+  if(target) target.classList.add('active');
+  hideDropdown();
+  window.scrollTo({top:0,behavior:'smooth'});
+  
+  // Load data for specific panels when shown
+  if (id === 'incomingQueries') loadInquiries();
+  if (id === 'analytics') loadAnalytics();
+  if (id === 'home') loadPopularProperties();
+  if (id === 'popularPropertiesPanel') loadPopularProperties();
+  if (id === 'propertyListing') renderOwnerProperties();
+  if (id === 'profileMgmt') loadProfile();
+}
+
+/* Dropdown */
+function toggleDropdown(e){e.stopPropagation();const d=e.currentTarget;const m=d.querySelector('.dropdown-menu');
+const open=m.style.display==='block';document.querySelectorAll('.dropdown-menu').forEach(x=>x.style.display='none');
+if(!open)m.style.display='block';}
+function hideDropdown(){document.querySelectorAll('.dropdown-menu').forEach(x=>x.style.display='none');}
+document.addEventListener('click',hideDropdown);
+
+/* ===================== MODIFIED: Auth Functions ===================== */
+function toggleAuth(mode){
+  // Explicitly get elements by ID
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+  const authTitle = document.getElementById('authTitle');
+
+  if(mode==='register'){
+    loginForm.style.display='none';
+    registerForm.style.display='block';
+    authTitle.innerText='Register';
+  }
+  else{
+    registerForm.style.display='none';
+    loginForm.style.display='block';
+    authTitle.innerText='Login';
+  }
+}
+
+function registerUser(event){
+  if(event) event.preventDefault();
+  // Explicitly get elements by ID
+  const nameInput = document.getElementById('regName');
+  const emailInput = document.getElementById('regEmail');
+  const passInput = document.getElementById('regPassword');
+
+  const name = nameInput.value.trim();
+  const email = emailInput.value.trim().toLowerCase();
+  const pass = passInput.value.trim();
+
+  if(!name||!email||!pass){alert('Fill all fields');return;}
+  let users=JSON.parse(localStorage.getItem('users')||'[]');
+  if(users.find(u=>u.email===email)){alert('User already exists');return;}
+  users.push({name,email,pass});
+  localStorage.setItem('users',JSON.stringify(users));
+  
+  // Clear the registration form
+  nameInput.value = '';
+  emailInput.value = '';
+  passInput.value = '';
+
+  alert('✅ Registered! Now login.');
+  toggleAuth('login');
+}
+
+function loginUser(event){
+  if(event) event.preventDefault();
+  // Explicitly get elements by ID
+  const emailInput = document.getElementById('loginEmail');
+  const passInput = document.getElementById('loginPassword');
+  
+  const email=emailInput.value.trim().toLowerCase();
+  const pass=passInput.value.trim();
+
+  if(!email||!pass){alert('Please fill all fields');return;}
+
+  let users=JSON.parse(localStorage.getItem('users')||'[]');
+  let u=users.find(u=>u.email===email&&u.pass===pass);
+  if(!u){alert('Invalid credentials');return;}
+  localStorage.setItem('activeUser',JSON.stringify(u));
+  
+  // Clear login form
+  emailInput.value = '';
+  passInput.value = '';
+
+  loadGlobalData(); // Load all data on login
+  showPanel('home'); // Show home panel by default
+  flipToPortal();
+}
+
+function logoutUser(){
+  localStorage.removeItem('activeUser');
+  // Clear dynamic data
+  dataset = [];
+  lastPrediction = null;
+  contactLogs = [];
+  allProperties = [];
+  allInquiries = [];
+  ownerProperties = [];
+  flipToLogin();
+}
+/* ===================== End of Modified Auth ===================== */
+
+
+/* ===================== Global Data Handling ===================== */
+let dataset=[],lastPrediction=null,contactLogs=[];
+let allProperties = []; // All properties from all owners
+let allInquiries = []; // All inquiries from all users
+let ownerProperties = []; // Properties for the currently logged-in owner
+
+// Load data from localStorage when user logs in
+function loadGlobalData() {
+  allProperties = JSON.parse(localStorage.getItem('allProperties') || '[]');
+  allInquiries = JSON.parse(localStorage.getItem('allInquiries') || '[]');
+  const activeUser = JSON.parse(localStorage.getItem('activeUser') || '{}');
+  
+  if (activeUser.email) {
+    ownerProperties = allProperties.filter(p => p.ownerEmail === activeUser.email);
+  } else {
+    ownerProperties = [];
+  }
+}
+
+/* ===================== User: Prediction & CMA Logic ===================== */
+document.getElementById('fileInput').addEventListener('change',function(e){
+  const f=e.target.files[0];if(!f)return;
+  const reader=new FileReader();
+  reader.onload=function(evt){
+    const data=new Uint8Array(evt.target.result);
+    const wb=XLSX.read(data,{type:'array'});
+    const ws=wb.Sheets[wb.SheetNames[0]];
+    dataset=XLSX.utils.sheet_to_json(ws);
+    alert('✅ Dataset loaded: '+dataset.length+' rows');
+  };
+  reader.readAsArrayBuffer(f);
+});
+
+function predictPrice(){
+  if(!dataset.length){alert('Please upload dataset first');return;}
+  const location=(document.getElementById('locationInput').value||'').trim().toLowerCase();
+  const area=parseFloat(document.getElementById('areaInput').value||0);
+  const bhk=parseInt(document.getElementById('bhkInput').value||0);
+  if(!location||!area||!bhk){alert('Please fill location, area and bhk');return;}
+  const matched=dataset.filter(r=>{
+    const loc=(r.Location||r.location||'').toString().toLowerCase();
+    return loc.includes(location)&&r.Price&&r.Sq_Ft;
+  });
+  if(!matched.length){document.getElementById('predictionResult').innerHTML='<b>No matching location samples found.</b>';return;}
+  const avgPP=matched.reduce((s,row)=>s+(Number(row.Price||0)/Number(row.Sq_Ft||1)),0)/matched.length;
+  const predictedPrice=Math.round(avgPP*area);
+  document.getElementById('predictionResult').innerHTML='<h3>Predicted Price: ₹'+predictedPrice.toLocaleString()+'</h3>';
+  lastPrediction={location,bhk,area,predictedPrice};
+  generateCMA();
+}
+
+function generateCMA(){
+  const cmaContainer = document.getElementById('cmaResults');
+  if(!lastPrediction||!dataset.length){cmaContainer.innerText='⚠️ Please run a prediction first.';return;}
+  const {location,bhk,predictedPrice}=lastPrediction;
+  const minP=predictedPrice*0.9,maxP=predictedPrice*1.1;
+  let matches=dataset.filter(r=>{
+    if(!r.Location||!r.Price||!r.BHK)return false;
+    const loc=(r.Location||r.location||'').toString().toLowerCase();
+    const price=Number(r.Price||0);
+    const bhkVal=Number(r.BHK||r.bhk||0);
+    return loc.includes(location)&&Math.abs(bhkVal-bhk)<=1&&price>=minP&&price<=maxP;
+  });
+  matches.sort((a,b)=>Math.abs(a.Price-predictedPrice)-Math.abs(b.Price-predictedPrice));
+  matches=matches.slice(0,20);
+  if(!matches.length){cmaContainer.innerHTML='<b>No comparable properties found.</b>';return;}
+  let html='<table><thead><tr><th>Agent/Owner</th><th>Email</th><th>Number</th><th>Price</th><th>Location</th><th>BHK</th><th>Baths</th><th>Sq_Ft</th><th>Action</th></tr></thead><tbody>';
+  matches.forEach(r=>{
+    const owner=r['Agent/Owner']||r.owner||'N/A';
+    const email=r.Email||r.email||'N/A';
+    const number=r.Number||r.number||'N/A';
+    const price=r.Price?'₹'+Number(r.Price).toLocaleString():'N/A';
+    const loc=r.Location||r.location||'N/A';
+    const bhkVal=r.BHK||r.bhk||'N/A';
+    const baths=r.Bathrooms||r.bathroom||r.baths||'N/A';
+    const sqft=r.Sq_Ft||r.area||'N/A';
+    const propIdentifier = `${bhkVal} BHK in ${loc}`; // Create a unique identifier
+    // MODIFIED: Call contactAgent with more details and changed button text
+    html+=`<tr><td>${owner}</td><td>${email}</td><td>${number}</td><td>${price}</td><td>${loc}</td><td>${bhkVal}</td><td>${baths}</td><td>${sqft}</td><td><button class="btn secondary" onclick="contactAgent('${owner}','${email}','${propIdentifier}')">Send Inquiry</button></td></tr>`;
+  });
+  html+='</tbody></table>';
+  cmaContainer.innerHTML=html;
+}
+
+/* ===================== NEW: Inquiry & Home Page Logic ===================== */
+function contactAgent(ownerName, ownerEmail, propertyIdentifier) {
+  const user = JSON.parse(localStorage.getItem('activeUser'));
+  if (!user) { alert('Error: Not logged in.'); return; }
+  
+  const newInquiry = {
+    userName: user.name,
+    userEmail: user.email,
+    ownerEmail: ownerEmail, // The email of the property owner
+    property: propertyIdentifier,
+    date: new Date().toISOString() // Use ISO string for easier sorting
+  };
+  
+  // Add to global inquiries list and save to localStorage
+  allInquiries.push(newInquiry);
+  localStorage.setItem('allInquiries', JSON.stringify(allInquiries));
+
+  // Add to user's personal log (existing functionality)
+  const entry = `📩 Sent inquiry for ${propertyIdentifier} to ${ownerName} on ${new Date().toLocaleString()}`;
+  contactLogs.unshift(entry);
+  document.getElementById('contactLog').innerHTML = contactLogs.map(l => `<li>${l}</li>`).join('');
+
+  alert('✅ Inquiry sent for: ' + propertyIdentifier);
+}
+
+function loadPopularProperties() {
+  const container = document.getElementById('popularPropertiesContainer');
+  if (!container) return;
+  
+  // Use the globally loaded allProperties
+  if (!allProperties.length) {
+    container.innerHTML = '<p style="color:#fff;text-align:center;">No properties listed yet.</p>';
+    return;
+  }
+  
+  // Show 6 most recent properties
+  const propsToDisplay = [...allProperties].reverse().slice(0, 6);
+  let html = '';
+  
+  propsToDisplay.forEach(p => {
+    const propIdentifier = p.title || `${p.bhk} BHK in ${p.location}`;
+    html += `
+      <div class="property-card">
+        <img src="${p.image || 'https://via.placeholder.com/300x200.png?text=Property'}" alt="${p.title}">
+        <div class="card-content">
+          <h4>${p.title || 'Property Listing'}</h4>
+          <p class="price">₹${Number(p.price || 0).toLocaleString()}</p>
+          <p class="details">${p.bhk || 'N/A'} BHK | ${p.sqft || 'N/A'} sqft | ${p.location || 'N/A'}</p>
+          <button class="btn" onclick="contactAgent('${p.ownerName}','${p.ownerEmail}','${propIdentifier}')">Send Inquiry</button>
+        </div>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+/* ===================== NEW: Owner Dashboard Logic ===================== */
+function addProperty(){
+  const activeUser = JSON.parse(localStorage.getItem('activeUser'));
+  if (!activeUser) { alert('Error: Not logged in.'); return; }
+
+  const prop = {
+    // New fields
+    title: document.getElementById('propTitle').value,
+    description: document.getElementById('propDescription').value,
+    image: document.getElementById('propImage').value,
+    amenities: document.getElementById('propAmenities').value,
+    furnishing: document.getElementById('propFurnishing').value,
+    // Original fields
+    ownerName: activeUser.name,
+    ownerEmail: activeUser.email,
+    location: document.getElementById('propLocation').value,
+    bhk: document.getElementById('propBHK').value,
+    bathrooms: document.getElementById('propBathrooms').value,
+    sqft: document.getElementById('propSqft').value,
+    price: document.getElementById('propPrice').value,
+    id: Date.now() // Simple unique ID
+  };
+  
+  // Add to local session array and global array
+  ownerProperties.push(prop);
+  allProperties.push(prop);
+  
+  // Save global array to localStorage
+  localStorage.setItem('allProperties', JSON.stringify(allProperties));
+  
+  renderOwnerProperties();
+  // Clear form fields
+  document.getElementById('propTitle').value = '';
+  document.getElementById('propDescription').value = '';
+  document.getElementById('propImage').value = '';
+  document.getElementById('propAmenities').value = '';
+  document.getElementById('propFurnishing').value = 'Unfurnished';
+  document.getElementById('propLocation').value = '';
+  document.getElementById('propBHK').value = '';
+  document.getElementById('propBathrooms').value = '';
+  document.getElementById('propSqft').value = '';
+  document.getElementById('propPrice').value = '';
+  document.getElementById('propImagePreview').style.display = 'none';
+
+  alert('✅ Property added');
+}
+
+function renderOwnerProperties(){
+  const container = document.getElementById('ownerPropertiesContainer');
+  if (!ownerProperties.length){
+    container.innerHTML='<b>No properties added yet.</b>';
+    return;
+  }
+  
+  let html='<table><thead><tr><th>Title</th><th>Price</th><th>Location</th><th>BHK</th><th>SqFt</th><th>Action</th></tr></thead><tbody>';
+  ownerProperties.forEach(p=>{
+    html+=`<tr><td>${p.title}</td><td>₹${Number(p.price).toLocaleString()}</td><td>${p.location}</td><td>${p.bhk}</td><td>${p.sqft}</td><td><button class="btn btn-sm btn-danger" onclick="deleteProperty('${p.id}')">Delete</button></td></tr>`;
+  });
+  html += '</tbody></table>';
+  container.innerHTML = html;
+}
+
+function deleteProperty(id) {
+    // Remove from ownerProperties
+    ownerProperties = ownerProperties.filter(p => p.id !== id);
+    // Remove from allProperties
+    allProperties = allProperties.filter(p => p.id !== id);
+    
+    // Save updated lists to localStorage
+    localStorage.setItem('allProperties', JSON.stringify(allProperties));
+    
+    // Re-render the owner properties list
+    renderOwnerProperties();
+    alert('✅ Property deleted.');
+}
+
+function loadInquiries() {
+  const container = document.getElementById('queriesContainer');
+  const user = JSON.parse(localStorage.getItem('activeUser'));
+  if (!container || !user) return;
+
+  const myInquiries = allInquiries.filter(inq => inq.ownerEmail === user.email);
+  
+  if (!myInquiries.length) {
+    container.innerHTML = '<p>No incoming inquiries yet.</p>';
+    return;
+  }
+  
+  let html = `
+      <table>
+          <thead>
+              <tr>
+                  <th>Date</th>
+                  <th>From</th>
+                  <th>Property</th>
+                  <th>Message</th>
+                  <th>Status</th>
+                  <th>Action</th>
+              </tr>
+          </thead>
+          <tbody>
+  `;
+  
+  // Sort by date descending
+  myInquiries.sort((a, b) => new Date(b.date) - new Date(a.date));
+  
+  myInquiries.forEach(i => {
+      // Ensure message and status are handled if not present
+      const message = i.message || 'No message provided';
+      const status = i.status || 'pending';
+      
+      html += `
+          <tr>
+              <td>${new Date(i.date).toLocaleString()}</td>
+              <td>${i.userName}<br><small>${i.userEmail}</small></td>
+              <td>${i.property}</td>
+              <td>${message}</td>
+              <td><span class="status-badge ${status}">${status.charAt(0).toUpperCase() + status.slice(1)}</span></td>
+              <td>
+                  <button class="btn secondary" onclick="updateInquiryStatus('${i.id}', 'accepted')">Accept</button>
+                  <button class="btn" onclick="updateInquiryStatus('${i.id}', 'rejected')">Reject</button>
+              </td>
+          </tr>
+      `;
+  });
+  
+  html += '</tbody></table>';
+  container.innerHTML = html;
+}
+
+function handleImageUpload(input, targetId) {
+    const file = input.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const imageData = e.target.result;
+        document.getElementById(targetId).value = imageData;
+        const preview = document.getElementById(targetId + 'Preview');
+        if (preview) {
+            preview.src = imageData;
+            preview.style.display = 'block';
+        }
+    };
+    reader.readAsDataURL(file);
+}
+
+function loadProfile() {
+    const user = JSON.parse(localStorage.getItem('activeUser'));
+    if (!user) return;
+
+    document.getElementById('profileName').value = user.name || '';
+    document.getElementById('profileEmail').value = user.email || '';
+    document.getElementById('profilePhone').value = user.phone || '';
+    document.getElementById('profilePic').value = user.profilePic || '';
+    document.getElementById('profileBio').value = user.bio || '';
+    
+    // Set preview if profilePic exists
+    if (user.profilePic) {
+        document.getElementById('profilePhotoPreview').src = user.profilePic;
+        document.getElementById('profilePhotoPreview').style.display = 'block';
+    }
+}
+
+function updateProfile() {
+    const user = JSON.parse(localStorage.getItem('activeUser'));
+    if (!user) return;
+
+    user.name = document.getElementById('profileName').value;
+    user.phone = document.getElementById('profilePhone').value;
+    user.profilePic = document.getElementById('profilePhoto').value;
+    user.bio = document.getElementById('profileBio').value;
+    
+    // Update active user in localStorage
+    localStorage.setItem('activeUser', JSON.stringify(user));
+    
+    // Optionally update the header if needed (e.g., user name)
+    
+    alert('Profile updated successfully!');
+}
+
+
+function loadAnalytics() {
+    const user = JSON.parse(localStorage.getItem('activeUser'));
+    if (!user) return;
+    
+    const myInquiries = allInquiries.filter(inq => inq.ownerEmail === user.email);
+    const myProperties = ownerProperties;
+
+    // Update KPI cards
+    document.getElementById('kpiListings').textContent = myProperties.length;
+    document.getElementById('kpiInquiries').textContent = myInquiries.length;
+    document.querySelector('#analytics .kpi-card:nth-child(3) .kpi-value').textContent = `₹${calculateAveragePrice()}`;
+
+    // Draw charts
+    drawInquiriesTimeline(myInquiries);
+    drawPriceDistribution(myProperties);
+    drawPropertyTypeDistribution(myProperties);
+}
+
+function drawInquiriesTimeline(inquiries) {
+    const ctx = document.getElementById('inquiriesChart').getContext('2d');
+    const monthlyData = {};
+    
+    inquiries.forEach(inq => {
+        const month = new Date(inq.date).toLocaleString('default', { month: 'short', year: 'numeric' });
+        monthlyData[month] = (monthlyData[month] || 0) + 1;
+    });
+
+    // Ensure months are sorted chronologically
+    const sortedLabels = Object.keys(monthlyData).sort((a, b) => {
+        return new Date(a) - new Date(b);
+    });
+    const sortedData = sortedLabels.map(label => monthlyData[label]);
+
+
+    // Destroy existing chart if it exists
+    if (window.inquiriesChartInstance) {
+        window.inquiriesChartInstance.destroy();
+    }
+
+    window.inquiriesChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: sortedLabels,
+            datasets: [{
+                label: 'Monthly Inquiries',
+                data: sortedData,
+                borderColor: 'rgba(37, 99, 235, 1)', // Blue
+                backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                tension: 0.1,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1,
+                        color: '#cbd5e1' // slate-300
+                    }
+                },
+                x: {
+                    ticks: {
+                        color: '#cbd5e1' // slate-300
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#cbd5e1' // slate-300
+                    }
+                }
+            }
+        }
+    });
+}
+
+function drawPriceDistribution(properties) {
+    const ctx = document.getElementById('priceDistChart').getContext('2d');
+    const prices = properties.map(p => Number(p.price)).filter(p => !isNaN(p)); // Filter out non-numeric prices
+    
+    // Group prices into ranges for better visualization
+    const priceRanges = {
+        '0-20L': 0, '20L-50L': 0, '50L-1Cr': 0, '1Cr-2Cr': 0, '2Cr+': 0
+    };
+    
+    prices.forEach(price => {
+        if (price < 2000000) priceRanges['0-20L']++;
+        else if (price < 5000000) priceRanges['20L-50L']++;
+        else if (price < 10000000) priceRanges['50L-1Cr']++;
+        else if (price < 20000000) priceRanges['1Cr-2Cr']++;
+        else priceRanges['2Cr+']++;
+    });
+
+    const labels = Object.keys(priceRanges);
+    const data = Object.values(priceRanges);
+
+    // Destroy existing chart if it exists
+    if (window.priceDistChartInstance) {
+        window.priceDistChartInstance.destroy();
+    }
+
+    window.priceDistChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Number of Properties',
+                data: data,
+                backgroundColor: 'rgba(6, 182, 212, 0.6)', // Teal
+                borderColor: 'rgba(6, 182, 212, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1,
+                        color: '#cbd5e1' // slate-300
+                    }
+                },
+                x: {
+                    ticks: {
+                        color: '#cbd5e1' // slate-300
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#cbd5e1' // slate-300
+                    }
+                },
+                title: {
+                    display: true,
+                    text: 'Distribution by Price Range',
+                    color: '#f1f5f9', // slate-100
+                    font: { size: 14 }
+                }
+            }
+        },
+    });
+}
+
+/* Add this function with the other analytics functions */
+function drawPropertyTypeDistribution(properties) {
+    const ctx = document.getElementById('propertyTypeChart').getContext('2d');
+    
+    // Count properties by BHK type
+    const typeCount = properties.reduce((acc, prop) => {
+        const type = prop.bhk ? `${prop.bhk} BHK` : 'Unknown BHK';
+        acc[type] = (acc[type] || 0) + 1;
+        return acc;
+    }, {});
+
+    // Prepare data for pie chart
+    const data = {
+        labels: Object.keys(typeCount),
+        datasets: [{
+            data: Object.values(typeCount),
+            backgroundColor: [
+                '#2563eb',  // Primary blue
+                '#7c3aed',  // Purple
+                '#10b981',  // Green
+                '#f59e0b',  // Yellow
+                '#ef4444',  // Red
+                '#8b5cf6',  // Indigo
+                '#ec4899'   // Pink
+            ],
+            borderWidth: 1
+        }]
+    };
+    
+    // Destroy existing chart if it exists
+    if (window.propertyTypeChartInstance) {
+        window.propertyTypeChartInstance.destroy();
+    }
+
+    window.propertyTypeChartInstance = new Chart(ctx, {
+        type: 'pie',
+        data: data,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: '#cbd5e1' // slate-300
+                    }
+                },
+                title: {
+                    display: true,
+                    text: 'Distribution by Property Type',
+                    color: '#f1f5f9', // slate-100
+                    font: { size: 14 }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.label || '';
+                            if (label) {
+                                label += ': ';
+                            }
+                            if (context.parsed) {
+                                label += context.parsed;
+                            }
+                            return label;
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+function calculateAveragePrice() {
+    const numericPrices = ownerProperties.map(prop => Number(prop.price)).filter(price => !isNaN(price));
+    if (!numericPrices.length) return '0';
+    const total = numericPrices.reduce((sum, prop) => sum + prop, 0);
+    return Math.round(total / numericPrices.length).toLocaleString();
+}
+
+// Update contact agent function
+function contactAgent(ownerName, ownerEmail, propertyIdentifier) {
+    const user = JSON.parse(localStorage.getItem('activeUser'));
+    if (!user) { 
+        alert('Please login to send inquiries'); 
+        return; 
+    }
+
+    const newInquiry = {
+        id: Date.now(), // Use a unique ID for easier management
+        userName: user.name,
+        userEmail: user.email,
+        ownerEmail: ownerEmail,
+        ownerName: ownerName,
+        property: propertyIdentifier,
+        date: new Date().toISOString(),
+        status: 'pending',
+        message: prompt('Enter your message to the owner:') || 'Interested in this property'
+    };
+
+    allInquiries.push(newInquiry);
+    localStorage.setItem('allInquiries', JSON.stringify(allInquiries));
+    
+    alert('✅ Inquiry sent successfully!');
+}
+
+function updateInquiryStatus(id, status) {
+    const inquiryIndex = allInquiries.findIndex(i => i.id.toString() === id);
+    if (inquiryIndex !== -1) {
+        allInquiries[inquiryIndex].status = status;
+        localStorage.setItem('allInquiries', JSON.stringify(allInquiries));
+        loadInquiries(); // Reload the inquiries list to reflect changes
+    }
+}
+
+/* filepath: c:\Users\ASHOK KUMAR\Desktop\pred_chatbot (2)\pred_chatbot\prediction\integ app.html */
+/* Add to your existing <script> section */
+const faqKnowledge = [
+  {keys:['area','location','city','which area','best area'],resp:"Popular areas include Hyderabad's Gachibowli, Bengaluru's Whitefield, and Pune's Hinjewadi — all known for IT hubs and strong infrastructure."},
+  {keys:['cost','price','budget','per sq ft'],resp:"Average apartment cost: ₹5,000–₹10,000 per sq. ft in major cities. Outer areas offer better value and future appreciation."},
+  {keys:['venture','project','new launch','developer'],resp:"Recent ventures: Prestige City (Bengaluru), Lodha Bellevue (Mumbai), and My Home Avatar (Hyderabad). Check RERA registration for authenticity."},
+  {keys:['invest','buy','time','when'],resp:"Buy during pre-launch or low interest periods. 2025 Q1–Q2 is promising due to stable rates and infrastructure push."},
+  {keys:['emi','loan','interest'],resp:"Home loan EMIs depend on principal, tenure, and rate. Compare SBI, HDFC, and ICICI for offers — lower fixed-rate loans help reduce risk."}
+];
+
+function answerFAQ() {
+  const q = document.getElementById('faqInput').value.trim();
+  const out = document.getElementById('faqOutput');
+  if(!q) {
+    out.innerHTML = 'Please type a question, e.g. "Which area is good to buy?"';
+    return;
+  }
+  const low = q.toLowerCase();
+  let best = null, score = 0;
+  faqKnowledge.forEach(item => {
+    let s = 0;
+    item.keys.forEach(k => { if(low.includes(k)) s++; });
+    if(s > score) { score = s; best = item; }
+  });
+
+  if(best && score > 0) {
+    out.innerHTML = '<strong>Q:</strong> ' + escapeHtml(q) + '<br><br><strong>A:</strong> ' + escapeHtml(best.resp);
+  } else {
+    out.innerHTML = '<strong>Q:</strong> ' + escapeHtml(q) + '<br><br><strong>A:</strong> Please ask about area, cost, ventures, or investment timing.';
+  }
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* Add to your existing <script> section */
+let map = null, marker = null;
+
+function initLocationMap() {
+    if (map) return;
+    map = L.map('map').setView([20.5937, 78.9629], 5);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+}
+
+async function getLocation() {
+    initLocationMap();
+
+    let lat = document.getElementById("lat").value;
+    let lon = document.getElementById("lon").value;
+
+    if (!lat || !lon) {
+        document.getElementById("result").innerHTML = "Enter both latitude and longitude.";
+        return;
+    }
+
+    let response = await fetch(
+        `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`
+    );
+    let data = await response.json();
+
+    if (data.display_name) {
+        document.getElementById("result").innerHTML = "📍 Address: " + data.display_name;
+        map.setView([lat, lon], 15);
+
+        if (marker) map.removeLayer(marker);
+        marker = L.marker([lat, lon]).addTo(map);
+    } else {
+        document.getElementById("result").innerHTML = "Address not found.";
+    }
+}
+
+// Modify the existing showPanel function to handle map initialization
+const originalShowPanel = showPanel;
+showPanel = function(id) {
+    originalShowPanel(id);
+    if (id === 'locationPanel') {
+        setTimeout(() => {
+            initLocationMap();
+            map.invalidateSize();
+        }, 300);
+    }
+};
+</script>
+
+<div id="homebot-widget">
+  <button id="chatbot-toggle" class="homebot-button">
+    <span class="homebot-icon">💬</span>
+  </button>
+
+  <div id="chatbot-window" class="homebot-window hidden">
+    <div class="homebot-header">
+      <h3>HomeBot Assistant</h3>
+      <button id="chatbot-close" class="close-btn">✕</button>
+    </div>
+
+    <div id="chatbot-messages" class="homebot-messages">
+      <div class="message bot-message">
+        <span class="bot-emoji">🤖</span>
+        <div class="message-content">Hello! I'm HomeBot, your real estate assistant. How can I help you today?</div>
+      </div>
+    </div>
+
+    <div class="homebot-input-area">
+      <input 
+        type="text" 
+        id="chatbot-input" 
+        placeholder="Ask me about properties, prices, or listings..." 
+        class="chatbot-input"
+      >
+      <button id="chatbot-send" class="send-btn">Send</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  #homebot-widget {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  .homebot-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2100; /* MODIFIED: Was 999, changed to 2100 to be above calculator */
+    transition: all 0.3s ease;
+  }
+
+  .homebot-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.6);
+  }
+
+  .homebot-icon {
+    font-size: 28px;
+  }
+
+  .homebot-window {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 400px;
+    max-width: 90vw;
+    height: 500px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 40px rgba(0, 0, 0, 0.16);
+    display: flex;
+    flex-direction: column;
+    z-index: 2100; /* MODIFIED: Was 999, changed to 2100 to be above calculator */
+    transition: all 0.3s ease;
+  }
+
+  .homebot-window.hidden {
+    display: none;
+    opacity: 0;
+  }
+
+  .homebot-header {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: white;
+    padding: 16px;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .homebot-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .homebot-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #f8f9fa;
+  }
+
+  .message {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    animation: slideIn 0.3s ease;
+  }
+
+  .message.user-message {
+    justify-content: flex-end;
+  }
+
+  .message.user-message .message-content {
+    background: #2563eb;
+    color: white;
+    border-radius: 12px 12px 4px 12px;
+  }
+
+  .message.bot-message .message-content {
+    background: white;
+    color: #1e293b;
+    border-radius: 12px 12px 12px 4px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .message-content {
+    padding: 12px 16px;
+    max-width: 80%;
+    word-wrap: break-word;
+    line-height: 1.4;
+    font-size: 14px;
+  }
+
+  .bot-emoji {
+    font-size: 20px;
+    min-width: 20px;
+  }
+
+  .loading-dots {
+    display: flex;
+    gap: 4px;
+    padding: 12px 16px;
+  }
+
+  .loading-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2563eb;
+    animation: bounce 1.4s infinite;
+  }
+
+  .loading-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .loading-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes bounce {
+    0%, 80%, 100% { transform: scale(1); opacity: 0.5; }
+    40% { transform: scale(1.2); opacity: 1; }
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .homebot-input-area {
+    padding: 12px;
+    border-top: 1px solid #e2e8f0;
+    background: white;
+    display: flex;
+    gap: 8px;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .chatbot-input {
+    flex: 1;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .chatbot-input:focus {
+    border-color: #2563eb;
+  }
+
+  .send-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+
+  .send-btn:hover {
+    background: #1d4ed8;
+  }
+
+  @media (max-width: 640px) {
+    .homebot-window {
+      width: calc(100vw - 20px);
+      height: 60vh;
+      bottom: 80px;
+    }
+
+    .message-content {
+      max-width: 90%;
+    }
+  }
+</style>
+
+<script>
+  const toggleBtn = document.getElementById('chatbot-toggle');
+  const closeBtn = document.getElementById('chatbot-close');
+  const chatWindow = document.getElementById('chatbot-window');
+  const messagesContainer = document.getElementById('chatbot-messages');
+  const inputField = document.getElementById('chatbot-input');
+  const sendBtn = document.getElementById('chatbot-send');
+
+  // Toggle chat window
+  toggleBtn.addEventListener('click', () => {
+    chatWindow.classList.toggle('hidden');
+    if (!chatWindow.classList.contains('hidden')) {
+      inputField.focus();
+    }
+  });
+
+  closeBtn.addEventListener('click', () => {
+    chatWindow.classList.add('hidden');
+  });
+
+  // Send message
+  sendBtn.addEventListener('click', sendMessage);
+  inputField.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') sendMessage();
+  });
+
+  function sendMessage() {
+    const userMessage = inputField.value.trim();
+    if (!userMessage) return;
+
+    // Display user message
+    addMessage(userMessage, 'user');
+    inputField.value = '';
+
+    // Show loading indicator
+    showLoadingIndicator();
+
+    // Simulate bot thinking time
+    setTimeout(() => {
+      removeLoadingIndicator();
+      const botResponse = getBotResponse(userMessage);
+      addMessage(botResponse, 'bot');
+    }, 800);
+  }
+
+  function addMessage(text, sender) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${sender}-message`;
+
+    if (sender === 'bot') {
+      const emoji = document.createElement('span');
+      emoji.className = 'bot-emoji';
+      emoji.textContent = '🤖';
+      messageDiv.appendChild(emoji);
+    }
+
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'message-content';
+    contentDiv.textContent = text;
+    messageDiv.appendChild(contentDiv);
+
+    messagesContainer.appendChild(messageDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  }
+
+  function showLoadingIndicator() {
+    const loadingDiv = document.createElement('div');
+    loadingDiv.className = 'message bot-message';
+    loadingDiv.id = 'loading-indicator';
+
+    const emoji = document.createElement('span');
+    emoji.className = 'bot-emoji';
+    emoji.textContent = '🤖';
+    loadingDiv.appendChild(emoji);
+
+    const dotsDiv = document.createElement('div');
+    dotsDiv.className = 'loading-dots';
+    dotsDiv.innerHTML = '<span></span><span></span><span></span>';
+    loadingDiv.appendChild(dotsDiv);
+
+    messagesContainer.appendChild(loadingDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  }
+
+  function removeLoadingIndicator() {
+    const loading = document.getElementById('loading-indicator');
+    if (loading) loading.remove();
+  }
+
+  function getBotResponse(userMessage) {
+    const message = userMessage.toLowerCase().trim();
+
+    // Greeting responses
+    const greetings = ['hello', 'hi', 'hey', 'greetings'];
+    if (greetings.some(g => message.includes(g))) {
+      return 'Hello! Welcome to HomeBot. I can help you with property searches, price predictions, market analysis, and more. What would you like to know?';
+    }
+
+    // Thankful responses
+    const thankYous = ['thank', 'thanks', 'appreciate', 'grateful'];
+    if (thankYous.some(t => message.includes(t))) {
+      return 'You\'re welcome! I\'m happy to help. Is there anything else you\'d like to know about properties, prices, or listings?';
+    }
+
+    // Goodbye responses
+    const goodbyes = ['bye', 'goodbye', 'see you', 'farewell', 'exit', 'quit'];
+    if (goodbyes.some(g => message.includes(g))) {
+      return 'Goodbye! Feel free to come back anytime if you have more questions about real estate. Have a great day!';
+    }
+
+    // Price prediction queries
+    if (message.includes('price') || message.includes('valuation') || message.includes('estimate')) {
+      return 'I can help with price predictions! You can upload your property data in the "Price Prediction" section of the User menu to get accurate valuations based on market analysis.';
+    }
+
+    // Property/Listing queries
+    if (message.includes('property') || message.includes('listing') || message.includes('properties') || message.includes('find') || message.includes('search')) {
+      return 'Looking for properties? You can browse available listings in our database, filter by location, price, and features. Would you like help finding something specific?';
+    }
+
+    // Market analysis queries
+    if (message.includes('market') || message.includes('analysis') || message.includes('trend') || message.includes('comparison')) {
+      return 'I can provide market analysis including comparable property values, market trends, and neighborhood insights. What specific area or property type interests you?';
+    }
+
+    // Inquiry/Contact queries
+    if (message.includes('inquiry') || message.includes('contact') || message.includes('agent') || message.includes('interested')) {
+      return 'To send an inquiry about a property, visit the property listing and click the "Send Inquiry" button. Our agents will get back to you shortly.';
+    }
+
+    // Owner features
+    if (message.includes('owner') || message.includes('listing') || message.includes('manage') || message.includes('upload')) {
+      return 'As an Owner, you can manage your property listings, view inquiries, and update property information from the Owner dashboard. Check the Owner menu for more details.';
+    }
+
+    // Help query
+    if (message.includes('help') || message.includes('what can') || message.includes('how') || message.includes('guide')) {
+      return 'I can help you with:\n• Searching for properties\n• Price predictions & valuations\n• Market analysis\n• Sending property inquiries\n• Managing listings (Owner)\n\nWhat would you like to know more about?';
+    }
+
+    // Default response
+    return 'I\'m not entirely sure about that. I can help with: Property searches • Price predictions • Market analysis • Sending inquiries • Listing management. What would you like assistance with?';
+  }
+</script>
+<div id="calculatorSidebar" style="
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 500px;
+  height: 100%;
+  background: #fff;
+  box-shadow: 4px 0 20px rgba(0,0,0,0.25);
+  z-index: 2000;
+  transition: left 0.4s ease;
+  overflow-y: auto;
+">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#1e293b;color:#fff;">
+    <h3 style="margin:0;">🧮 Smart Finance Tools</h3>
+    <button onclick="toggleCalculatorSidebar()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">✖</button>
+  </div>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Apply the Inter font family */
+        #calculatorSidebar {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style for number input arrows in dark mode (Firefox) */
+        #calculatorSidebar input[type=number] {
+            -moz-appearance: textfield;
+            color-scheme: dark;
+        }
+        /* Style for number input arrows in dark mode (Chrome, Safari, Edge) */
+        #calculatorSidebar input::-webkit-outer-spin-button,
+        #calculatorSidebar input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        /* Custom scrollbar for budget list */
+        #calculatorSidebar .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        #calculatorSidebar .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1e293b; /* slate-800 */
+        }
+        #calculatorSidebar .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #475569; /* slate-600 */
+            border-radius: 3px;
+        }
+        #calculatorSidebar .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #64748b; /* slate-500 */
+        }
+
+        /* START: ===== FIX for Calculator UI ===== */
+        .calc-label-box {
+            background-color: white;
+            color: #64748b; /* slate-500 */
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        
+        #calculatorSidebar input[type=number],
+        #calculatorSidebar input[type=text],
+        #calculatorSidebar select {
+            background-color: #334155; /* slate-700 */
+            border-color: #475569; /* slate-600 */
+            color: #cbd5e1; /* slate-300 */
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+        #calculatorSidebar input::placeholder {
+            color: #64748b; /* slate-500 */
+        }
+        
+        #calculatorSidebar .input-with-icon-dark {
+            position: relative;
+        }
+        #calculatorSidebar .input-with-icon-dark span {
+            position: absolute;
+            inset-y: 0;
+            left: 0;
+            padding-left: 12px; /* pl-3 */
+            display: flex;
+            align-items: center;
+            color: #94a3b8; /* slate-400 */
+        }
+        #calculatorSidebar .input-with-icon-dark input,
+        #calculatorSidebar .input-with-icon-dark select {
+            padding-left: 36px; /* pl-9 */
+        }
+        /* END: ===== FIX for Calculator UI ===== */
+
+    </style>
+
+    <div class="bg-slate-900 text-slate-200 p-4 md:p-8" style="height: calc(100vh - 64px); overflow-y: auto;">
+    
+        <div class="max-w-4xl mx-auto">
+        
+        <h1 class="text-3xl md:text-4xl font-bold text-center mb-8 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-teal-300">
+            Price Trend Analysis Tools
+        </h1>
+
+        <div class="mb-6">
+            <div class="flex flex-wrap justify-center md:justify-start -mb-px" id="calculator-tabs">
+                <button class_base="flex-1 md:flex-none text-center py-3 px-5 font-semibold border-b-2 transition-all duration-300" class_active="border-blue-500 text-blue-400 bg-slate-800/50" class_inactive="border-transparent text-slate-400 hover:text-slate-200" data-tab="budget" onclick="switchTab(event)">
+                    Budget Calculator
+                </button>
+                <button class_base="flex-1 md:flex-none text-center py-3 px-5 font-semibold border-b-2 transition-all duration-300" class_active="border-blue-500 text-blue-400 bg-slate-800/50" class_inactive="border-transparent text-slate-400 hover:text-slate-200" data-tab="emi" onclick="switchTab(event)">
+                    EMI Calculator
+                </button>
+                <button class_base="flex-1 md:flex-none text-center py-3 px-5 font-semibold border-b-2 transition-all duration-300" class_active="border-blue-500 text-blue-400 bg-slate-800/50" class_inactive="border-transparent text-slate-400 hover:text-slate-200" data-tab="area" onclick="switchTab(event)">
+                    Area Converter
+                </button>
+                <button class_base="flex-1 md:flex-none text-center py-3 px-5 font-semibold border-b-2 transition-all duration-300" class_active="border-blue-500 text-blue-400 bg-slate-800/50" class_inactive="border-transparent text-slate-400 hover:text-slate-200" data-tab="loan" onclick="switchTab(event)">
+                    Home Loan Calculator
+                </button>
+                <button class_base="flex-1 md:flex-none text-center py-3 px-5 font-semibold border-b-2 transition-all duration-300" class_active="border-blue-500 text-blue-400 bg-slate-800/50" class_inactive="border-transparent text-slate-400 hover:text-slate-200" data-tab="roi" onclick="switchTab(event)">
+                    ROI Calculator
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-slate-800 p-6 md:p-8 rounded-lg shadow-2xl">
+
+            <div id="budget-panel" class="calculator-panel">
+                <h2 class="text-2xl font-bold mb-6 text-blue-400">Budget Calculator</h2>
+                
+                <div class="mb-6">
+                    <div class="calc-label-box">Total Monthly Income</div>
+                    <div class="input-with-icon-dark">
+                        <span>₹</span>
+                        <input type="number" id="total-income" placeholder="50000" class="w-full pr-4 py-2 bg-slate-700 border border-slate-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                </div>
+
+                <h3 class="text-lg font-semibold mb-3 text-slate-300">Monthly Expenses</h3>
+                <div class="space-y-4 mb-4" id="expense-list">
+                    </div>
+
+                <form id="add-expense-form" class="flex space-x-2 mb-6">
+                    <input type="text" id="expense-name" placeholder="Name" class="w-24 py-2 px-3 bg-slate-700 border border-slate-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                    <div class="relative flex-grow">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">₹</span>
+                        <input type="number" id="expense-amount" placeholder="Amount" class="w-full pl-7 pr-3 py-2 bg-slate-700 border border-slate-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                    </div>
+                    <button type="submit" class="flex-shrink-0 py-2 px-4 bg-blue-600 text-slate-100 font-semibold rounded-md shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-800 transition-all">
+                        Add Expense
+                    </button>
+                </form>
+
+                <div class="bg-slate-900 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4 text-center">Summary</h3>
+                    <div class="relative w-full max-w-xs mx-auto mb-6 h-64">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-slate-400">Total Income:</span>
+                        <span id="summary-income" class="text-lg font-semibold text-green-400">₹0.00</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-slate-400">Total Expenses:</span>
+                        <span id="summary-expenses" class="text-lg font-semibold text-red-400">₹0.00</span>
+                    </div>
+                    <hr class="border-slate-700 mb-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-bold text-slate-300">Remaining Savings:</span>
+                        <span id="summary-savings" class="text-2xl font-bold text-slate-100">₹0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="emi-panel" class="calculator-panel hidden">
+                <h2 class="text-2xl font-bold mb-6 text-blue-400">EMI Calculator</h2>
+                
+                <div class="space-y-5">
+                    <div>
+                        <div class="calc-label-box">Loan Amount</div>
+                        <div class="input-with-icon-dark">
+                            <span>₹</span>
+                            <input type="number" id="loan-amount" placeholder="1000000" class="w-full py-2 px-3 bg-slate-700 border border-slate-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="calc-label-box">Annual Interest Rate</div>
+                         <div class="input-with-icon-dark">
+                            <span>%</span>
+                            <input type="number" id="interest-rate" placeholder="7.5" class="w-full py-2 px-3 bg-slate-700 border border-slate-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="calc-label-box">Loan Tenure (Years)</div>
+                        <input type="number" id="loan-tenure" placeholder="10" class="w-full py-2 px-3 bg-slate-700 border border-slate-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    
+                    <button id="calculate-emi" class="w-full py-3 px-4 bg-blue-600 text-slate-100 font-semibold rounded-md shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-800 transition-all">
+                        Calculate EMI
+                    </button>
+                </div>
+
+                <div id="emi-result" class="mt-8 bg-slate-900 p-6 rounded-lg hidden">
+                    <h3 class="text-xl font-bold mb-4 text-center">Loan Summary</h3>
+                    
+                    <div class="relative w-full max-w-xs mx-auto mb-6 h-64">
+                        <canvas id="emiChart"></canvas>
+                    </div>
+
+                    <div class="text-center mb-4">
+                        <span class="text-lg text-slate-400 block">Monthly EMI</span>
+                        <span id="monthly-emi" class="text-3xl font-bold text-blue-400">₹0.00</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-center">
+                        <div class="bg-slate-800 p-4 rounded-md">
+                            <span class="text-sm text-slate-400 block">Principal Amount</span>
+                            <span id="total-principal" class="text-lg font-semibold text-slate-200">₹0.00</span>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-md">
+                            <span class="text-sm text-slate-400 block">Total Interest</span>
+                            <span id="total-interest" class="text-lg font-semibold text-red-400">₹0.00</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800 p-4 rounded-md mt-4 text-center">
+                        <span class="text-sm text-slate-400 block">Total Payment (Principal + Interest)</span>
+                        <span id="total-payment" class="text-lg font-semibold text-slate-200">₹0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="area-panel" class="calculator-panel hidden">
+                <h2 class="text-2xl font-bold mb-6 text-blue-400">Area Converter</h2>
+                
+                <div class="space-y-5">
+                    <div>
+                        <div class="calc-label-box">Value</div>
+                        <input type="number" id="area-value" placeholder="100" class="w-full py-2 px-3 bg-slate-700 border border-slate-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    
+                    <div>
+                        <div class="calc-label-box">From Unit</div>
+                        <select id="area-from-unit" class="w-full py-2 px-3 bg-slate-700 border border-slate-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                            <option value="sqft">Square Feet (sq ft)</option>
+                            <option value="sqm">Square Meters (sq m)</option>
+                            <option value="acre">Acres</option>
+                            <option value="hectare">Hectares</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="area-result" class="mt-8 bg-slate-900 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4 text-center">Converted Values</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center bg-slate-800 p-3 rounded-md">
+                            <span class="text-slate-300">Square Feet (sq ft):</span>
+                            <span id="area-sqft" class="text-lg font-semibold text-slate-100">0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-800 p-3 rounded-md">
+                            <span class="text-slate-300">Square Meters (sq m):</span>
+                            <span id="area-sqm" class="text-lg font-semibold text-slate-100">0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-800 p-3 rounded-md">
+                            <span class="text-slate-300">Acres:</span>
+                            <span id="area-acre" class="text-lg font-semibold text-slate-100">0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-800 p-3 rounded-md">
+                            <span class="text-slate-300">Hectares:</span>
+                            <span id="area-hectare" class="text-lg font-semibold text-slate-100">0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loan-panel" class="calculator-panel hidden">
+                <h2 class="text-2xl font-bold mb-6 text-blue-400">Home Loan Calculator</h2>
+                
+                <div class="space-y-5">
+                    <div>
+                        <div class="calc-label-box">Total Property Cost</div>
+                        <div class="input-with-icon-dark">
+                            <span>₹</span>
+                            <input type="number" id="property-cost" placeholder="5000000" class="w-full py-2 px-3 bg-slate-700 border border-slate-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="calc-label-box">Down Payment</div>
+                        <div class="input-with-icon-dark">
+                            <span>₹</span>
+                            <input type="number" id="down-payment" placeholder="1000000" class="w-full py-2 px-3 bg-slate-700 border border-slate-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="calc-label-box">Annual Interest Rate</div>
+                        <div class="input-with-icon-dark">
+                            <span>%</span>
+                            <input type="number" id="loan-interest-rate" placeholder="6.8" class="w-full py-2 px-3 bg-slate-700 border border-slate-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="calc-label-box">Loan Tenure (Years)</div>
+                        <input type="number" id="home-loan-tenure" placeholder="20" class="w-full py-2 px-3 bg-slate-700 border border-slate-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    
+                    <button id="calculate-home-loan" class="w-full py-3 px-4 bg-blue-600 text-slate-100 font-semibold rounded-md shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-800 transition-all">
+                        Calculate
+                    </button>
+                </div>
+
+                <div id="home-loan-result" class="mt-8 bg-slate-900 p-6 rounded-lg hidden">
+                    <h3 class="text-xl font-bold mb-4 text-center">Home Loan Summary</h3>
+                    
+                    <div class="relative w-full max-w-xs mx-auto mb-6 h-64">
+                        <canvas id="homeLoanChart"></canvas>
+                    </div>
+
+                    <div class="text-center mb-4">
+                        <span class="text-lg text-slate-400 block">Monthly EMI</span>
+                        <span id="home-monthly-emi" class="text-3xl font-bold text-blue-400">₹0.00</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-center">
+                        <div class="bg-slate-800 p-4 rounded-md">
+                            <span class="text-sm text-slate-400 block">Loan Amount</span>
+                            <span id="home-loan-amount" class="text-lg font-semibold text-slate-200">₹0.00</span>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-md">
+                            <span class="text-sm text-slate-400 block">Total Interest</span>
+                            <span id="home-total-interest" class="text-lg font-semibold text-red-400">₹0.00</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800 p-4 rounded-md mt-4 text-center">
+                        <span class="text-sm text-slate-400 block">Total Payment (Principal + Interest)</span>
+                        <span id="home-total-payment" class="text-lg font-semibold text-slate-200">₹0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="roi-panel" class="calculator-panel hidden">
+                <h2 class="text-2xl font-bold mb-6 text-blue-400">ROI Calculator</h2>
+                
+                <div class="space-y-5">
+                    <div>
+                        <div class="calc-label-box">Initial Investment</div>
+                        <div class="input-with-icon-dark">
+                            <span>₹</span>
+                            <input type="number" id="roi-initial-investment" placeholder="100000" class="w-full py-2 px-3 bg-slate-700 border border-slate-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="calc-label-box">Final Value (Current Value)</div>
+                        <div class="input-with-icon-dark">
+                            <span>₹</span>
+                            <input type="number" id="roi-final-value" placeholder="150000" class="w-full py-2 px-3 bg-slate-700 border border-slate-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    
+                    <button id="calculate-roi" class="w-full py-3 px-4 bg-blue-600 text-slate-100 font-semibold rounded-md shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-800 transition-all">
+                        Calculate ROI
+                    </button>
+                </div>
+
+                <div id="roi-result" class="mt-8 bg-slate-900 p-6 rounded-lg hidden">
+                    <h3 class="text-xl font-bold mb-4 text-center">Investment Summary</h3>
+                    
+                    <div class="relative w-full max-w-sm mx-auto mb-6 h-64">
+                        <canvas id="roiChart"></canvas>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-center">
+                        <div class="bg-slate-800 p-4 rounded-md">
+                            <span class="text-sm text-slate-400 block">Net Return (Profit)</span>
+                            <span id="roi-net-return" class="text-lg font-semibold text-slate-200">₹0.00</span>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-md">
+                            <span class="text-sm text-slate-400 block">Return on Investment (ROI)</span>
+                            <span id="roi-percentage" class="text-lg font-semibold text-blue-400">0.00%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+    </div>
+
+    <script>
+        // --- Chart.js Instances ---
+        let budgetChartInstance = null;
+        let emiChartInstance = null;
+        let homeLoanChartInstance = null;
+        let roiChartInstance = null;
+
+        // Set Chart.js default text color for dark mode
+        Chart.defaults.color = '#cbd5e1'; // slate-300
+        Chart.defaults.borderColor = '#334155'; // slate-700
+
+        // --- Utility Functions ---
+        
+        /**
+         * Formats a number as a currency string.
+         * @param {number} num - The number to format.
+         * @returns {string} - Formatted currency string (e.g., $1,234.56).
+         */
+        function formatCurrency(num) {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR'
+            }).format(num);
+        }
+
+        /**
+         * Formats a number with two decimal places.
+         * @param {number} num - The number to format.
+         * @returns {string} - Formatted number string (e.g., 1,234.56).
+         */
+        function formatNumber(num) {
+             return new Intl.NumberFormat('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(num);
+        }
+        
+        /**
+         * Formats a number with flexible decimal places (for area converter).
+         * @param {number} num - The number to format.
+         * @returns {string} - Formatted number string.
+         */
+        function formatArea(num) {
+             return new Intl.NumberFormat('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 6
+            }).format(num);
+        }
+
+        /**
+         * Calculates EMI based on principal, rate, and tenure.
+         * @param {number} p - Principal loan amount.
+         * @param {number} r - Annual interest rate (%).
+         * @param {number} t - Tenure in years.
+         * @returns {object} - Object containing emi, totalInterest, and totalPayment.
+         */
+        function calculateEMI(p, r, t) {
+            if (p <= 0 || r <= 0 || t <= 0) {
+                return { emi: 0, totalInterest: 0, totalPayment: p };
+            }
+            
+            const monthlyRate = r / 12 / 100;
+            const n = t * 12; // number of months
+            
+            // EMI formula: [P * r * (1+r)^n] / [(1+r)^n - 1]
+            const emi = (p * monthlyRate * Math.pow(1 + monthlyRate, n)) / (Math.pow(1 + monthlyRate, n) - 1);
+            
+            if (!isFinite(emi)) {
+                 return { emi: 0, totalInterest: 0, totalPayment: p };
+            }
+
+            const totalPayment = emi * n;
+            const totalInterest = totalPayment - p;
+            
+            return { emi, totalInterest, totalPayment };
+        }
+
+        // --- Tab Switching Logic ---
+        
+        const tabs = document.querySelectorAll('#calculator-tabs button');
+        const panels = document.querySelectorAll('.calculator-panel');
+        
+        function switchTab(event) {
+            const targetTab = event.currentTarget;
+            const tabName = targetTab.getAttribute('data-tab');
+
+            // Update tab styles
+            tabs.forEach(tab => {
+                const base = tab.getAttribute('class_base');
+                const active = tab.getAttribute('class_active');
+                const inactive = tab.getAttribute('class_inactive');
+                
+                if (tab === targetTab) {
+                    tab.className = `${base} ${active}`;
+                } else {
+                    tab.className = `${base} ${inactive}`;
+                }
+            });
+
+            // Show/hide panels
+            panels.forEach(panel => {
+                if (panel.id === `${tabName}-panel`) {
+                    panel.classList.remove('hidden');
+                } else {
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        // Set initial active tab (Budget)
+        document.addEventListener('DOMContentLoaded', () => {
+            const initialTab = document.querySelector('#calculator-tabs button[data-tab="budget"]');
+            if (initialTab) {
+                const base = initialTab.getAttribute('class_base');
+                const active = initialTab.getAttribute('class_active');
+                initialTab.className = `${base} ${active}`;
+            }
+            // Ensure the budget panel is shown by default
+            panels.forEach(panel => {
+                if (panel.id === 'budget-panel') {
+                    panel.classList.remove('hidden');
+                } else {
+                    panel.classList.add('hidden');
+                }
+            });
+            
+            // Add listeners for budget calculator
+            setupBudgetCalculator();
+            
+            // Add listeners for EMI calculator
+            setupEmiCalculator();
+            
+            // Add listeners for Area converter
+            setupAreaConverter();
+            
+            // Add listeners for Home Loan calculator
+            setupHomeLoanCalculator();
+
+            // Add listeners for ROI calculator
+            setupRoiCalculator();
+        });
+
+        // --- Budget Calculator Logic ---
+        
+        let expenses = [];
+        let totalIncome = 0;
+
+        function setupBudgetCalculator() {
+            const incomeInput = document.getElementById('total-income');
+            const addExpenseForm = document.getElementById('add-expense-form');
+            
+            incomeInput.addEventListener('input', (e) => {
+                totalIncome = parseFloat(e.target.value) || 0;
+                updateBudgetSummary();
+            });
+
+            addExpenseForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nameInput = document.getElementById('expense-name');
+                const amountInput = document.getElementById('expense-amount');
+                
+                const name = nameInput.value;
+                const amount = parseFloat(amountInput.value);
+
+                if (name && amount > 0) {
+                    const id = 'expense-' + Date.now();
+                    expenses.push({ id, name, amount });
+                    
+                    renderExpenses();
+                    updateBudgetSummary();
+                    
+                    nameInput.value = '';
+                    amountInput.value = '';
+                    nameInput.focus();
+                }
+            });
+
+            // Initial chart render (it will be empty)
+            updateBudgetChart();
+        }
+        
+        function renderExpenses() {
+            const expenseList = document.getElementById('expense-list');
+            expenseList.innerHTML = ''; // Clear list
+            
+            expenses.forEach(expense => {
+                const item = document.createElement('div');
+                item.className = 'flex justify-between items-center bg-slate-700 p-3 rounded-md';
+                item.setAttribute('data-id', expense.id);
+                
+                item.innerHTML = `
+                    <span class="text-slate-300">${expense.name}</span>
+                    <div class="flex items-center space-x-3">
+                        <span class="font-semibold text-slate-100">${formatCurrency(expense.amount)}</span>
+                        <button onclick="removeExpense('${expense.id}')" class="text-red-400 hover:text-red-300 transition-all">&times;</button>
+                    </div>
+                `;
+                expenseList.appendChild(item);
+            });
+
+            // Update the chart after rendering expenses
+            updateBudgetChart();
+        }
+        
+        function removeExpense(id) {
+            expenses = expenses.filter(expense => expense.id !== id);
+            renderExpenses(); // This will now trigger updateBudgetChart()
+            updateBudgetSummary();
+        }
+        
+        function updateBudgetSummary() {
+            const totalExpenses = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+            const savings = totalIncome - totalExpenses;
+            
+            document.getElementById('summary-income').textContent = formatCurrency(totalIncome);
+            document.getElementById('summary-expenses').textContent = formatCurrency(totalExpenses);
+            
+            const savingsEl = document.getElementById('summary-savings');
+            savingsEl.textContent = formatCurrency(savings);
+            
+            if (savings < 0) {
+                savingsEl.className = 'text-2xl font-bold text-red-400';
+            } else if (savings > 0) {
+                savingsEl.className = 'text-2xl font-bold text-green-400';
+            } else {
+                savingsEl.className = 'text-2xl font-bold text-slate-100';
+            }
+        }
+        
+        /**
+         * Updates the budget pie chart with current expenses.
+         */
+        function updateBudgetChart() {
+            if (budgetChartInstance) {
+                budgetChartInstance.destroy();
+            }
+
+            const ctx = document.getElementById('budgetChart');
+            if (!ctx) return; // Exit if canvas not found
+
+            const data = expenses.map(e => e.amount);
+            const labels = expenses.map(e => e.name);
+
+            // Hide canvas if no expenses
+            if (data.length === 0) {
+                ctx.style.display = 'none';
+                return;
+            }
+            ctx.style.display = 'block';
+
+            budgetChartInstance = new Chart(ctx.getContext('2d'), {
+                type: 'pie',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Expenses',
+                        data: data,
+                        backgroundColor: [
+                            '#3b82f6', '#ef4444', '#f97316', '#eab308',
+                            '#22c55e', '#14b8a6', '#8b5cf6', '#ec4899'
+                        ], // A set of colors
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed) {
+                                        label += formatCurrency(context.parsed);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // --- EMI Calculator Logic ---
+        
+        function setupEmiCalculator() {
+            // Check if the element exists before adding listener
+            const calculateButton = document.getElementById('calculate-emi');
+            if (calculateButton) {
+                calculateButton.addEventListener('click', () => {
+                    const p = parseFloat(document.getElementById('loan-amount').value) || 0;
+                    const r = parseFloat(document.getElementById('interest-rate').value) || 0;
+                    const t = parseFloat(document.getElementById('loan-tenure').value) || 0;
+                    
+                    const result = calculateEMI(p, r, t);
+                    
+                    document.getElementById('monthly-emi').textContent = formatCurrency(result.emi);
+                    document.getElementById('total-principal').textContent = formatCurrency(p);
+                    document.getElementById('total-interest').textContent = formatCurrency(result.totalInterest);
+                    document.getElementById('total-payment').textContent = formatCurrency(result.totalPayment);
+                    
+                    document.getElementById('emi-result').classList.remove('hidden');
+
+                    // Update the EMI chart
+                    updateEmiChart(p, result.totalInterest);
+                });
+            } else {
+                console.error("EMI calculator button 'calculate-emi' not found.");
+            }
+        }
+
+        /**
+         * Updates the EMI pie chart.
+         * @param {number} principal - The principal loan amount.
+         * @param {number} interest - The total interest paid.
+         */
+        function updateEmiChart(principal, interest) {
+            if (emiChartInstance) {
+                emiChartInstance.destroy();
+            }
+
+            const ctx = document.getElementById('emiChart');
+            if (!ctx) return;
+
+            // Handle no-loan scenario
+            if (principal <= 0 && interest <= 0) {
+                 ctx.style.display = 'none';
+                return;
+            }
+             ctx.style.display = 'block';
+
+            emiChartInstance = new Chart(ctx.getContext('2d'), {
+                type: 'pie',
+                data: {
+                    labels: ['Principal Amount', 'Total Interest'],
+                    datasets: [{
+                        data: [principal, interest],
+                        backgroundColor: ['#3b82f6', '#ef4444'], // blue-600, red-500
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed) {
+                                        label += formatCurrency(context.parsed);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // --- Area Converter Logic ---
+        
+        const areaConversions = {
+            sqft: 1,
+            sqm: 10.7639,
+            acre: 43560,
+            hectare: 107639
+        };
+        
+        function setupAreaConverter() {
+            const valueInput = document.getElementById('area-value');
+            const unitSelect = document.getElementById('area-from-unit');
+            
+            function convertArea() {
+                const value = parseFloat(valueInput.value) || 0;
+                const fromUnit = unitSelect.value;
+                
+                // Convert the input value to the base unit (sqft)
+                const valueInSqFt = value * (areaConversions[fromUnit] || 1);
+                
+                // Convert from sqft to all other units
+                document.getElementById('area-sqft').textContent = formatArea(valueInSqFt / areaConversions.sqft);
+                document.getElementById('area-sqm').textContent = formatArea(valueInSqFt / areaConversions.sqm);
+                document.getElementById('area-acre').textContent = formatArea(valueInSqFt / areaConversions.acre);
+                document.getElementById('area-hectare').textContent = formatArea(valueInSqFt / areaConversions.hectare);
+            }
+            
+            // Check if elements exist before adding listeners
+            if (valueInput && unitSelect) {
+                valueInput.addEventListener('input', convertArea);
+                unitSelect.addEventListener('change', convertArea);
+                
+                // Initial conversion on load
+                valueInput.value = 100;
+                convertArea();
+            } else {
+                console.error("Area converter elements ('area-value' or 'area-from-unit') not found.");
+            }
+        }
+        
+        // --- Home Loan Calculator Logic ---
+        
+        function setupHomeLoanCalculator() {
+            // Check if the element exists before adding listener
+            const calculateButton = document.getElementById('calculate-home-loan');
+            if (calculateButton) {
+                calculateButton.addEventListener('click', () => {
+                    const cost = parseFloat(document.getElementById('property-cost').value) || 0;
+                    const downPayment = parseFloat(document.getElementById('down-payment').value) || 0;
+                    const r = parseFloat(document.getElementById('loan-interest-rate').value) || 0;
+                    const t = parseFloat(document.getElementById('home-loan-tenure').value) || 0;
+                    
+                    const p = cost - downPayment;
+                    
+                    if (p <= 0) {
+                        // Handle invalid loan amount (e.g., down payment >= cost)
+                        document.getElementById('home-monthly-emi').textContent = formatCurrency(0);
+                        document.getElementById('home-loan-amount').textContent = formatCurrency(0);
+                        document.getElementById('home-total-interest').textContent = formatCurrency(0);
+                        document.getElementById('home-total-payment').textContent = formatCurrency(0);
+                        document.getElementById('home-loan-result').classList.remove('hidden');
+                        
+                        // Update chart with 0 values
+                        updateHomeLoanChart(0, 0); 
+                        return;
+                    }
+                    
+                    const result = calculateEMI(p, r, t);
+                    
+                    document.getElementById('home-monthly-emi').textContent = formatCurrency(result.emi);
+                    document.getElementById('home-loan-amount').textContent = formatCurrency(p);
+                    document.getElementById('home-total-interest').textContent = formatCurrency(result.totalInterest);
+                    document.getElementById('home-total-payment').textContent = formatCurrency(result.totalPayment);
+                    
+                    document.getElementById('home-loan-result').classList.remove('hidden');
+
+                    // Update the Home Loan chart
+                    updateHomeLoanChart(p, result.totalInterest);
+                });
+            } else {
+                 console.error("Home Loan calculator button 'calculate-home-loan' not found.");
+            }
+        }
+
+        /**
+         * Updates the Home Loan pie chart.
+         * @param {number} principal - The principal loan amount.
+         * @param {number} interest - The total interest paid.
+         */
+        function updateHomeLoanChart(principal, interest) {
+            if (homeLoanChartInstance) {
+                homeLoanChartInstance.destroy();
+            }
+
+            const ctx = document.getElementById('homeLoanChart');
+            if (!ctx) return;
+
+            // Handle no-loan scenario
+            if (principal <= 0 && interest <= 0) {
+                 ctx.style.display = 'none';
+                return;
+            }
+             ctx.style.display = 'block';
+
+            homeLoanChartInstance = new Chart(ctx.getContext('2d'), {
+                type: 'pie',
+                data: {
+                    labels: ['Loan Amount', 'Total Interest'],
+                    datasets: [{
+                        data: [principal, interest],
+                        backgroundColor: ['#3b82f6', '#ef4444'], // blue-600, red-500
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed) {
+                                        label += formatCurrency(context.parsed);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- ROI Calculator Logic ---
+
+        function setupRoiCalculator() {
+             // Check if the element exists before adding listener
+            const calculateButton = document.getElementById('calculate-roi');
+            if(calculateButton) {
+                calculateButton.addEventListener('click', () => {
+                    const initialInvestment = parseFloat(document.getElementById('roi-initial-investment').value) || 0;
+                    const finalValue = parseFloat(document.getElementById('roi-final-value').value) || 0;
+                    
+                    let netReturn = 0;
+                    let roi = 0;
+
+                    if (initialInvestment > 0) {
+                        netReturn = finalValue - initialInvestment;
+                        roi = (netReturn / initialInvestment) * 100;
+                    }
+
+                    const netReturnEl = document.getElementById('roi-net-return');
+                    netReturnEl.textContent = formatCurrency(netReturn);
+                    if (netReturn < 0) {
+                        netReturnEl.classList.remove('text-slate-200');
+                        netReturnEl.classList.add('text-red-400');
+                    } else {
+                        netReturnEl.classList.remove('text-red-400');
+                        netReturnEl.classList.add('text-slate-200');
+                    }
+                    
+                    const roiEl = document.getElementById('roi-percentage');
+                    roiEl.textContent = `${formatNumber(roi)}%`;
+                    if (roi < 0) {
+                        roiEl.classList.remove('text-blue-400');
+                        roiEl.classList.add('text-red-400');
+                    } else {
+                        roiEl.classList.remove('text-red-400');
+                        roiEl.classList.add('text-blue-400');
+                    }
+
+                    document.getElementById('roi-result').classList.remove('hidden');
+
+                    // Update the ROI chart
+                    updateRoiChart(initialInvestment, finalValue);
+                });
+            } else {
+                console.error("ROI calculator button 'calculate-roi' not found.");
+            }
+        }
+
+        /**
+         * Updates the ROI bar chart.
+         * @param {number} initial - The initial investment amount.
+         * @param {number} final - The final value.
+         */
+        function updateRoiChart(initial, final) {
+            if (roiChartInstance) {
+                roiChartInstance.destroy();
+            }
+            
+            const ctx = document.getElementById('roiChart');
+            if (!ctx) return;
+
+            if (initial <= 0 && final <= 0) {
+                ctx.style.display = 'none';
+                return;
+            }
+            ctx.style.display = 'block';
+
+            const netReturn = final - initial;
+            const finalColor = netReturn >= 0 ? '#22c55e' : '#ef4444'; // green-500 or red-500
+
+            roiChartInstance = new Chart(ctx.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Initial Investment', 'Final Value'],
+                    datasets: [{
+                        label: 'Amount',
+                        data: [initial, final],
+                        backgroundColor: ['#f97316', finalColor], // orange-500
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return formatCurrency(value);
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false // Hide legend, labels are clear
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y) {
+                                        label += formatCurrency(context.parsed.y);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+    </script>
+
+    </div>
+    </div>
+
+<script>
+function toggleCalculatorSidebar(){
+  const sidebar=document.getElementById('calculatorSidebar');
+  sidebar.style.left = sidebar.style.left === '0px' ? '-100%' : '0px';
+}
+</script>
+</body></html>
